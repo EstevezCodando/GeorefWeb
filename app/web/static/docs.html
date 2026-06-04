@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Georref Webservice — Documentação</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-light.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sidebar-w: 290px;
+      --accent: #4f46e5;
+      --accent-2: #7c3aed;
+      --accent-hover: #4338ca;
+      --bg: #f6f7fb;
+      --sidebar-bg: #0f172a;
+      --sidebar-bg-2: #1e293b;
+      --sidebar-text: #cbd5e1;
+      --border: #e5e7eb;
+      --shadow-sm: 0 1px 2px rgba(15,23,42,.06);
+      --shadow: 0 4px 16px rgba(15,23,42,.08);
+      --shadow-lg: 0 12px 40px rgba(15,23,42,.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: #0f172a;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Sidebar ─────────────────────────────────────────── */
+    #sidebar {
+      width: var(--sidebar-w);
+      background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-bg-2) 100%);
+      color: var(--sidebar-text);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      overflow-y: auto;
+      z-index: 10;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 transparent;
+    }
+    #sidebar::-webkit-scrollbar { width: 6px; }
+    #sidebar::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+    #sidebar header {
+      padding: 22px 18px 16px;
+      border-bottom: 1px solid #1e293b;
+      background: rgba(79,70,229,.08);
+    }
+    #sidebar header h1 {
+      font-size: 16px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: -.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #sidebar header p { font-size: 11.5px; color: #64748b; margin-top: 5px; font-weight: 500; }
+
+    .doc-group { padding: 6px 0; }
+    .doc-group-label {
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.2px; color: #475569; padding: 10px 18px 5px;
+    }
+
+    .doc-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 18px; cursor: pointer; font-size: 13px; font-weight: 500;
+      color: var(--sidebar-text); text-decoration: none;
+      border-left: 3px solid transparent;
+      transition: all .15s ease;
+    }
+    .doc-link:hover { background: rgba(148,163,184,.1); color: #f1f5f9; }
+    .doc-link.active {
+      background: linear-gradient(90deg, rgba(79,70,229,.22), transparent);
+      border-left-color: var(--accent);
+      color: #c7d2fe; font-weight: 600;
+    }
+    .doc-link .icon { font-size: 15px; width: 20px; text-align: center; opacity: .9; }
+
+    /* ─── Main ─────────────────────────────────────────────── */
+    #main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+    #topbar {
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 13px 26px; display: flex; align-items: center; gap: 14px;
+      box-shadow: var(--shadow-sm); z-index: 5;
+    }
+    #topbar h2 { font-size: 16px; font-weight: 700; color: #0f172a; flex: 1; letter-spacing: -.2px; }
+    .badge {
+      background: linear-gradient(135deg, #eef2ff, #f5f3ff); color: var(--accent);
+      font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+      border: 1px solid #c7d2fe;
+    }
+
+    #search-wrap { position: relative; }
+    #search {
+      background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 8px;
+      padding: 7px 12px 7px 34px; font-size: 13px; width: 230px; outline: none;
+      font-family: inherit; transition: all .15s;
+    }
+    #search:focus { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 3px rgba(79,70,229,.1); width: 260px; }
+    #search-wrap::before { content: "⌕"; position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 17px; color: #94a3b8; pointer-events: none; }
+
+    #content-area { flex: 1; overflow-y: auto; scroll-behavior: smooth; }
+    #content-area::-webkit-scrollbar { width: 10px; }
+    #content-area::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 5px; border: 2px solid var(--bg); }
+
+    /* ─── Welcome ──────────────────────────────────────────── */
+    #welcome { max-width: 860px; margin: 56px auto; padding: 0 40px; text-align: center; }
+    #welcome .hero-icon {
+      font-size: 56px; margin-bottom: 14px;
+      display: inline-block; filter: drop-shadow(0 4px 12px rgba(79,70,229,.25));
+    }
+    #welcome h1 {
+      font-size: 34px; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed); -webkit-background-clip: text;
+      background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    #welcome > p { color: #64748b; font-size: 15.5px; line-height: 1.65; margin-bottom: 8px; }
+
+    .welcome-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+    .welcome-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px 20px; cursor: pointer; text-align: left;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      position: relative; overflow: hidden;
+    }
+    .welcome-card::after {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      opacity: 0; transition: opacity .18s;
+    }
+    .welcome-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: #c7d2fe; }
+    .welcome-card:hover::after { opacity: 1; }
+    .welcome-card .card-icon { font-size: 26px; margin-bottom: 10px; }
+    .welcome-card h3 { font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 5px; }
+    .welcome-card p { font-size: 12.5px; color: #64748b; line-height: 1.5; }
+
+    /* ─── Markdown ─────────────────────────────────────────── */
+    .doc-render { padding: 36px 52px 80px; }
+    .markdown-body {
+      max-width: 920px; margin: 0 auto; font-size: 15px; line-height: 1.72;
+      font-family: 'Inter', sans-serif; color: #1e293b; background: transparent;
+    }
+    .markdown-body h1 {
+      font-size: 28px; font-weight: 800; letter-spacing: -.6px; margin-bottom: 10px;
+      padding-bottom: 14px; border-bottom: 2px solid var(--border); color: #0f172a;
+    }
+    .markdown-body h2 {
+      font-size: 21px; font-weight: 700; letter-spacing: -.3px; margin-top: 40px; margin-bottom: 14px;
+      padding-bottom: 7px; border-bottom: 1px solid var(--border); color: #1e293b;
+    }
+    .markdown-body h3 { font-size: 16.5px; font-weight: 700; margin-top: 26px; margin-bottom: 9px; color: #334155; }
+    .markdown-body table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 18px 0; box-shadow: var(--shadow-sm); border-radius: 8px; overflow: hidden; }
+    .markdown-body th { background: linear-gradient(135deg, #eef2ff, #f5f3ff); font-weight: 700; color: #3730a3; }
+    .markdown-body th, .markdown-body td { border: 1px solid var(--border); padding: 9px 13px; text-align: left; }
+    .markdown-body tr:nth-child(even) { background: #fafbff; }
+    .markdown-body code { background: #eef2ff; color: #4338ca; padding: 2px 6px; border-radius: 5px; font-size: 12.5px; font-family: 'JetBrains Mono', monospace; }
+    .markdown-body pre { background: #0f172a; color: #e2e8f0; padding: 18px; border-radius: 12px; overflow-x: auto; margin: 18px 0; box-shadow: var(--shadow); }
+    .markdown-body pre code { background: none; color: inherit; padding: 0; font-size: 13px; }
+    .markdown-body blockquote { border-left: 4px solid var(--accent); padding: 10px 18px; background: linear-gradient(90deg, #eef2ff, transparent); border-radius: 0 8px 8px 0; color: #334155; margin: 18px 0; }
+    .markdown-body ul, .markdown-body ol { padding-left: 26px; }
+    .markdown-body li { margin: 5px 0; }
+    .markdown-body a { color: var(--accent); font-weight: 500; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .15s; }
+    .markdown-body a:hover { border-bottom-color: var(--accent); }
+    .markdown-body hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+    /* ─── Mermaid ──────────────────────────────────────────── */
+    .mermaid {
+      background: linear-gradient(135deg, #ffffff, #fafbff);
+      border: 1px solid #e0e7ff; border-radius: 14px; padding: 24px;
+      margin: 24px 0; overflow-x: auto; text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .mermaid svg { max-width: 100%; height: auto; }
+    .diagram-error {
+      background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c;
+      border-radius: 10px; padding: 14px 18px; margin: 18px 0; font-size: 13px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ─── Diagram wrapper + zoom toolbar ───────────────────── */
+    .diagram-wrap {
+      position: relative; margin: 24px 0;
+      border: 1px solid #e0e7ff; border-radius: 14px;
+      background: linear-gradient(135deg, #ffffff, #fafbff);
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .diagram-viewport {
+      width: 100%; height: 460px; overflow: hidden; cursor: grab;
+    }
+    .diagram-viewport:active { cursor: grabbing; }
+    .diagram-viewport svg { width: 100% !important; height: 100% !important; max-width: none; }
+    .diagram-toolbar {
+      position: absolute; top: 10px; right: 10px; display: flex; gap: 4px;
+      background: rgba(15,23,42,.86); padding: 4px; border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.22); z-index: 5; backdrop-filter: blur(4px);
+    }
+    .diagram-toolbar button {
+      width: 30px; height: 30px; border: none; border-radius: 7px;
+      background: transparent; color: #e2e8f0; font-size: 15px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .15s;
+    }
+    .diagram-toolbar button:hover { background: #4f46e5; }
+    .diagram-hint {
+      position: absolute; bottom: 8px; left: 12px; font-size: 11px;
+      color: #94a3b8; pointer-events: none; user-select: none;
+    }
+
+    /* ─── Fullscreen modal ─────────────────────────────────── */
+    #diagram-modal {
+      position: fixed; inset: 0; background: rgba(15,23,42,.92);
+      z-index: 2000; display: none; flex-direction: column;
+    }
+    #diagram-modal.show { display: flex; }
+    #diagram-modal .modal-bar {
+      display: flex; align-items: center; gap: 8px; padding: 12px 20px;
+      color: #e2e8f0; background: #0f172a; border-bottom: 1px solid #1e293b;
+    }
+    #diagram-modal .modal-bar strong { font-size: 14px; flex: 1; }
+    #diagram-modal .modal-bar button {
+      width: 34px; height: 34px; border: none; border-radius: 8px;
+      background: #1e293b; color: #e2e8f0; font-size: 16px; cursor: pointer;
+    }
+    #diagram-modal .modal-bar button:hover { background: #4f46e5; }
+    #diagram-modal .modal-stage { flex: 1; overflow: hidden; cursor: grab; }
+    #diagram-modal .modal-stage:active { cursor: grabbing; }
+    #diagram-modal .modal-stage svg { width: 100% !important; height: 100% !important; max-width: none; }
+
+    /* ─── Loading ──────────────────────────────────────────── */
+    #loading {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #e2e8f0; border-radius: 24px;
+      padding: 9px 20px; box-shadow: var(--shadow-lg); font-size: 13px; font-weight: 500;
+      z-index: 999; opacity: 0; pointer-events: none; transition: opacity .2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    #loading.show { opacity: 1; }
+    .spinner {
+      width: 13px; height: 13px; border: 2px solid #475569; border-top-color: #818cf8;
+      border-radius: 50%; animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── Statusbar ────────────────────────────────────────── */
+    #statusbar {
+      background: #fff; border-top: 1px solid var(--border);
+      padding: 7px 26px; font-size: 11px; color: #94a3b8;
+      display: flex; gap: 18px; align-items: center;
+    }
+    #statusbar span { display: flex; align-items: center; gap: 5px; }
+    .toc-btn {
+      margin-left: auto; cursor: pointer; color: var(--accent); font-weight: 600;
+      border: 1px solid #c7d2fe; border-radius: 6px; padding: 2px 10px; font-size: 11px;
+      background: #eef2ff; transition: all .15s;
+    }
+    .toc-btn:hover { background: var(--accent); color: #fff; }
+
+    @media (max-width: 860px) {
+      .welcome-grid { grid-template-columns: 1fr; }
+      #sidebar { width: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <header>
+    <h1>🗺️ Georref Docs</h1>
+    <p>Documentação arquitetural · v1.0</p>
+  </header>
+
+  <div class="doc-group">
+    <div class="doc-group-label">Arquitetura</div>
+    <a class="doc-link" data-id="ARCHITECTURE" data-path="docs/ARCHITECTURE.md" data-title="Visão da Arquitetura"><span class="icon">🏛️</span> Visão da Arquitetura</a>
+    <a class="doc-link" data-id="LAYERS" data-path="docs/DOMAIN_LAYERS_DIAGRAM.md" data-title="Diagrama de Camadas"><span class="icon">🧱</span> Diagrama de Camadas</a>
+    <a class="doc-link" data-id="COMPONENTS" data-path="docs/COMPONENT_DIAGRAM.md" data-title="Diagrama de Componentes"><span class="icon">🔧</span> Diagrama de Componentes</a>
+    <a class="doc-link" data-id="CONTEXT" data-path="docs/CONTEXT_DIAGRAM.md" data-title="Contexto e Containers"><span class="icon">🌐</span> Contexto e Containers</a>
+  </div>
+
+  <div class="doc-group">
+    <div class="doc-group-label">Domínio</div>
+    <a class="doc-link" data-id="DOMAIN" data-path="docs/DOMAIN_MODEL.md" data-title="Modelo de Domínio"><span class="icon">📐</span> Modelo de Domínio</a>
+    <a class="doc-link" data-id="USECASES" data-path="docs/USE_CASES.md" data-title="Casos de Uso"><span class="icon">🎯</span> Casos de Uso</a>
+    <a class="doc-link" data-id="SEQUENCES" data-path="docs/SEQUENCE_DIAGRAMS.md" data-title="Diagramas de Sequência"><span class="icon">⏱️</span> Diagramas de Sequência</a>
+  </div>
+
+  <div class="doc-group">
+    <div class="doc-group-label">API e Deploy</div>
+    <a class="doc-link" data-id="API" data-path="docs/API_REFERENCE.md" data-title="Referência de API"><span class="icon">🔌</span> Referência de API</a>
+    <a class="doc-link" data-id="DEPLOY" data-path="docs/DEPLOYMENT.md" data-title="Guia de Implantação"><span class="icon">🚀</span> Guia de Implantação</a>
+    <a class="doc-link" data-id="SECURITY" data-path="docs/SECURITY.md" data-title="Segurança"><span class="icon">🔒</span> Segurança</a>
+  </div>
+
+  <div class="doc-group">
+    <div class="doc-group-label">Contribuição</div>
+    <a class="doc-link" data-id="CONTRIBUTING" data-path="docs/CONTRIBUTING.md" data-title="Guia de Contribuição"><span class="icon">🤝</span> Como Contribuir</a>
+  </div>
+
+  <div class="doc-group" style="margin-top: auto; border-top: 1px solid #1e293b; padding-top: 6px;">
+    <div class="doc-group-label">Links rápidos</div>
+    <a class="doc-link" href="/docs" target="_blank"><span class="icon">📖</span> Swagger UI</a>
+    <a class="doc-link" href="/health" target="_blank"><span class="icon">💚</span> Health Check</a>
+    <a class="doc-link" href="/api/v1/ai-matching/status" target="_blank"><span class="icon">🤖</span> Status IA</a>
+    <a class="doc-link" href="/ui/" target="_blank"><span class="icon">🖥️</span> Aplicação</a>
+  </div>
+</nav>
+
+<main id="main">
+  <div id="topbar">
+    <h2 id="doc-title">Documentação</h2>
+    <span class="badge" id="doc-badge">Georref Webservice</span>
+    <div id="search-wrap">
+      <input id="search" type="text" placeholder="Buscar no documento…  (Ctrl+K)" />
+    </div>
+  </div>
+
+  <div id="content-area">
+    <!-- Welcome (preservado — nunca destruído) -->
+    <div id="welcome">
+      <div class="hero-icon">🗺️</div>
+      <h1>Georref Webservice</h1>
+      <p>Portal de documentação arquitetural com diagramas interativos.</p>
+      <p style="font-size:13px;color:#94a3b8">Selecione um documento na barra lateral ou explore abaixo.</p>
+      <div class="welcome-grid">
+        <div class="welcome-card" data-id="ARCHITECTURE" data-path="docs/ARCHITECTURE.md" data-title="Visão da Arquitetura">
+          <div class="card-icon">🏛️</div><h3>Arquitetura</h3><p>Camadas, fluxo de request, tecnologias e invariantes de design</p>
+        </div>
+        <div class="welcome-card" data-id="DOMAIN" data-path="docs/DOMAIN_MODEL.md" data-title="Modelo de Domínio">
+          <div class="card-icon">📐</div><h3>Modelo de Domínio</h3><p>Entidades, value objects, máquina de estados e invariantes</p>
+        </div>
+        <div class="welcome-card" data-id="SEQUENCES" data-path="docs/SEQUENCE_DIAGRAMS.md" data-title="Diagramas de Sequência">
+          <div class="card-icon">⏱️</div><h3>Fluxos</h3><p>6 diagramas de sequência: georref, batch, recovery, busca</p>
+        </div>
+        <div class="welcome-card" data-id="API" data-path="docs/API_REFERENCE.md" data-title="Referência de API">
+          <div class="card-icon">🔌</div><h3>API Reference</h3><p>Todos os 63+ endpoints com requests, responses e erros</p>
+        </div>
+        <div class="welcome-card" data-id="COMPONENTS" data-path="docs/COMPONENT_DIAGRAM.md" data-title="Diagrama de Componentes">
+          <div class="card-icon">🔧</div><h3>Componentes</h3><p>Diagrama completo de módulos e suas dependências</p>
+        </div>
+        <div class="welcome-card" data-id="SECURITY" data-path="docs/SECURITY.md" data-title="Segurança">
+          <div class="card-icon">🔒</div><h3>Segurança</h3><p>Modelo de ameaças, mitigações e checklist de deploy</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Render target (separado do welcome) -->
+    <div id="doc-render" class="doc-render" style="display:none">
+      <div class="markdown-body" id="md-body"></div>
+    </div>
+  </div>
+
+  <div id="statusbar">
+    <span>📁 <span id="status-file">Nenhum documento carregado</span></span>
+    <span>⏰ <span id="status-time">—</span></span>
+    <span id="status-service">🔄 Verificando serviço…</span>
+  </div>
+</main>
+
+<div id="loading"><span class="spinner"></span> Carregando…</div>
+
+<!-- Fullscreen diagram modal -->
+<div id="diagram-modal">
+  <div class="modal-bar">
+    <strong>🔍 Visualização em tela cheia</strong>
+    <button id="modal-zin" title="Aumentar">＋</button>
+    <button id="modal-zout" title="Diminuir">−</button>
+    <button id="modal-fit" title="Ajustar">⤢</button>
+    <button id="modal-close" title="Fechar (ESC)">✕</button>
+  </div>
+  <div id="modal-stage" class="modal-stage"></div>
+</div>
+
+<script>
+  // ─── Elegant Mermaid theme ────────────────────────────────
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: 'base',
+    securityLevel: 'loose',
+    fontFamily: "'Inter', sans-serif",
+    themeVariables: {
+      primaryColor: '#eef2ff',
+      primaryTextColor: '#1e293b',
+      primaryBorderColor: '#818cf8',
+      lineColor: '#94a3b8',
+      secondaryColor: '#f5f3ff',
+      tertiaryColor: '#faf5ff',
+      fontSize: '14px',
+      // Sequence
+      actorBkg: '#eef2ff',
+      actorBorder: '#6366f1',
+      actorTextColor: '#312e81',
+      signalColor: '#475569',
+      signalTextColor: '#334155',
+      labelBoxBkgColor: '#f5f3ff',
+      labelBoxBorderColor: '#a78bfa',
+      noteBkgColor: '#fef9c3',
+      noteBorderColor: '#facc15',
+      // State
+      labelColor: '#1e293b',
+    },
+    flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis', padding: 16 },
+    sequence: { useMaxWidth: true, mirrorActors: false, boxMargin: 8, actorMargin: 60 },
+    state: { useMaxWidth: true },
+  });
+
+  // ─── Marked + mermaid bridge ──────────────────────────────
+  const renderer = new marked.Renderer();
+  const originalCode = renderer.code.bind(renderer);
+  renderer.code = function(code, infostring) {
+    const lang = (infostring || '').trim();
+    // marked v5+ passes an object; normalize
+    const realCode = typeof code === 'object' ? code.text : code;
+    const realLang = typeof code === 'object' ? (code.lang || '') : lang;
+    if (realLang === 'mermaid') {
+      return `<div class="mermaid">${realCode.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`;
+    }
+    return originalCode(code, infostring);
+  };
+  marked.setOptions({ renderer, gfm: true, breaks: false });
+
+  // ─── State ────────────────────────────────────────────────
+  let rawMarkdown = '';
+  let diagramCounter = 0;
+
+  const $ = (id) => document.getElementById(id);
+
+  // ─── Load doc ─────────────────────────────────────────────
+  async function loadDoc(id, path, title) {
+    showLoading(true);
+
+    const welcome = $('welcome');
+    const docRender = $('doc-render');
+    if (welcome) welcome.style.display = 'none';
+    if (docRender) docRender.style.display = 'block';
+
+    document.querySelectorAll('.doc-link').forEach(l => l.classList.remove('active'));
+    const link = document.querySelector(`.doc-link[data-id="${id}"]`);
+    if (link) link.classList.add('active');
+
+    if ($('doc-title')) $('doc-title').textContent = title;
+    if ($('doc-badge')) $('doc-badge').textContent = path.split('/').pop();
+
+    try {
+      const res = await fetch(`/api/v1/docs/content?path=${encodeURIComponent(path)}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      rawMarkdown = await res.text();
+    } catch (e) {
+      try {
+        const res2 = await fetch(`/${path}`);
+        if (!res2.ok) throw new Error(`HTTP ${res2.status}`);
+        rawMarkdown = await res2.text();
+      } catch (e2) {
+        rawMarkdown = `# ${title}\n\n> ⚠️ Não foi possível carregar \`${path}\`.\n>\n> Erro: ${e2.message}`;
+      }
+    }
+
+    await renderMarkdown(rawMarkdown);
+    if ($('status-file')) $('status-file').textContent = path;
+    if ($('status-time')) $('status-time').textContent = new Date().toLocaleTimeString('pt-BR');
+    showLoading(false);
+    const area = $('content-area');
+    if (area) area.scrollTop = 0;
+  }
+
+  // ─── Render markdown + mermaid (com zoom/pan) ─────────────
+  const panZoomInstances = [];
+  async function renderMarkdown(md) {
+    const body = $('md-body');
+    if (!body) return;
+    // limpa instâncias anteriores de pan-zoom
+    panZoomInstances.forEach(pz => { try { pz.destroy(); } catch(e){} });
+    panZoomInstances.length = 0;
+    body.innerHTML = marked.parse(md);
+
+    const blocks = body.querySelectorAll('.mermaid');
+    for (const block of blocks) {
+      const source = block.textContent
+        .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+      const did = `mmd-${++diagramCounter}`;
+      try {
+        const { svg } = await mermaid.render(did, source);
+        mountInteractiveDiagram(block, svg, source);
+      } catch (err) {
+        block.outerHTML = `<div class="diagram-error">⚠️ Erro ao renderizar diagrama Mermaid:<br>${(err.message||err).toString().slice(0,200)}</div>`;
+      }
+    }
+  }
+
+  // Monta um diagrama com viewport interativo (zoom/pan) + toolbar + fullscreen
+  function mountInteractiveDiagram(block, svgMarkup, source) {
+    const wrap = document.createElement('div');
+    wrap.className = 'diagram-wrap';
+    wrap.innerHTML = `
+      <div class="diagram-toolbar">
+        <button title="Aumentar (+)" data-act="in">＋</button>
+        <button title="Diminuir (−)" data-act="out">−</button>
+        <button title="Ajustar à tela" data-act="fit">⤢</button>
+        <button title="Tela cheia" data-act="full">⛶</button>
+      </div>
+      <div class="diagram-viewport">${svgMarkup}</div>
+      <div class="diagram-hint">Arraste para mover · scroll para zoom · ⛶ tela cheia</div>`;
+    block.replaceWith(wrap);
+
+    const viewport = wrap.querySelector('.diagram-viewport');
+    const svgEl = viewport.querySelector('svg');
+    svgEl.removeAttribute('style');
+    svgEl.style.width = '100%';
+    svgEl.style.height = '100%';
+
+    let pz = null;
+    try {
+      pz = svgPanZoom(svgEl, {
+        zoomEnabled: true, controlIconsEnabled: false, fit: true, center: true,
+        minZoom: 0.3, maxZoom: 12, zoomScaleSensitivity: 0.4,
+        mouseWheelZoomEnabled: true, dblClickZoomEnabled: true,
+      });
+      panZoomInstances.push(pz);
+    } catch (e) { /* svg-pan-zoom indisponível: diagrama estático ainda visível */ }
+
+    wrap.querySelector('.diagram-toolbar').addEventListener('click', (e) => {
+      const act = e.target.closest('button')?.dataset.act;
+      if (!act) return;
+      if (act === 'full') { openFullscreen(source); return; }
+      if (!pz) return;
+      if (act === 'in') pz.zoomIn();
+      else if (act === 'out') pz.zoomOut();
+      else if (act === 'fit') { pz.resize(); pz.fit(); pz.center(); }
+    });
+  }
+
+  // Abre o diagrama em tela cheia com pan-zoom dedicado
+  let modalPZ = null;
+  async function openFullscreen(source) {
+    const modal = $('diagram-modal');
+    const stage = $('modal-stage');
+    if (!modal || !stage) return;
+    try {
+      const { svg } = await mermaid.render('mmd-full-' + (++diagramCounter), source);
+      stage.innerHTML = svg;
+      const svgEl = stage.querySelector('svg');
+      svgEl.removeAttribute('style');
+      svgEl.style.width = '100%'; svgEl.style.height = '100%';
+      modal.classList.add('show');
+      if (modalPZ) { try { modalPZ.destroy(); } catch(e){} }
+      modalPZ = svgPanZoom(svgEl, {
+        zoomEnabled: true, controlIconsEnabled: false, fit: true, center: true,
+        minZoom: 0.2, maxZoom: 20, zoomScaleSensitivity: 0.4,
+      });
+    } catch (err) {
+      stage.innerHTML = `<div class="diagram-error" style="margin:40px">Erro: ${err.message||err}</div>`;
+      modal.classList.add('show');
+    }
+  }
+
+  function closeFullscreen() {
+    const modal = $('diagram-modal');
+    if (modal) modal.classList.remove('show');
+    if (modalPZ) { try { modalPZ.destroy(); } catch(e){} modalPZ = null; }
+  }
+
+  // ─── Search (highlight) ───────────────────────────────────
+  function searchInDoc(query) {
+    if (!query.trim()) { renderMarkdown(rawMarkdown); return; }
+    const q = query.toLowerCase();
+    const esc = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const out = rawMarkdown.split('\n').map(line => {
+      // não destacar dentro de blocos mermaid/código
+      if (line.trim().startsWith('```')) return line;
+      if (line.toLowerCase().includes(q)) {
+        return line.replace(new RegExp(`(${esc})`, 'gi'), '**$1**');
+      }
+      return line;
+    }).join('\n');
+    renderMarkdown(out);
+  }
+
+  function showLoading(on) {
+    const el = $('loading');
+    if (el) el.classList.toggle('show', on);
+  }
+
+  // ─── Health ───────────────────────────────────────────────
+  async function checkService() {
+    const el = $('status-service');
+    if (!el) return;
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 2500);
+      const res = await fetch('/health', { signal: ctrl.signal });
+      clearTimeout(t);
+      if (res.ok) {
+        const d = await res.json();
+        el.textContent = `🟢 ${d.service} · ${d.status} · ${d.environment}`;
+      } else { el.textContent = '🟡 Serviço com erro'; }
+    } catch { el.textContent = '🔴 Serviço offline'; }
+  }
+
+  // ─── Event delegation ─────────────────────────────────────
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-id][data-path]');
+    if (el) {
+      e.preventDefault();
+      loadDoc(el.dataset.id, el.dataset.path, el.dataset.title || 'Documento');
+    }
+  });
+
+  const searchEl = $('search');
+  if (searchEl) {
+    let debounce;
+    searchEl.addEventListener('input', (e) => {
+      clearTimeout(debounce);
+      debounce = setTimeout(() => searchInDoc(e.target.value), 200);
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      e.preventDefault();
+      if ($('search')) $('search').focus();
+    }
+    if (e.key === 'Escape') closeFullscreen();
+  });
+
+  // ─── Modal controls ───────────────────────────────────────
+  $('modal-close')?.addEventListener('click', closeFullscreen);
+  $('modal-zin')?.addEventListener('click', () => modalPZ && modalPZ.zoomIn());
+  $('modal-zout')?.addEventListener('click', () => modalPZ && modalPZ.zoomOut());
+  $('modal-fit')?.addEventListener('click', () => { if (modalPZ) { modalPZ.resize(); modalPZ.fit(); modalPZ.center(); } });
+  $('diagram-modal')?.addEventListener('click', (e) => { if (e.target.id === 'diagram-modal') closeFullscreen(); });
+
+  // ─── Init ─────────────────────────────────────────────────
+  checkService();
+  setInterval(checkService, 15000);
+
+  // Deep-link: ?doc=ARCHITECTURE
+  const params = new URLSearchParams(location.search);
+  const initial = params.get('doc');
+  if (initial) {
+    const link = document.querySelector(`.doc-link[data-id="${initial}"]`);
+    if (link) loadDoc(link.dataset.id, link.dataset.path, link.dataset.title);
+  }
+</script>
+</body>
+</html>

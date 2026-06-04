@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "codeatlas": {
+      "command": "codeatlas",
+      "args": [
+        "mcp",
+        "serve",
+        "C:\\Users\\Afect\\Downloads\\georref_webservice-main\\georref_webservice-main"
+      ]
+    }
+  }
+}

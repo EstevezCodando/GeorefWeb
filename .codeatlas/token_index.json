@@ -1,0 +1,410 @@
+{
+  "total_raw_tokens": 297908,
+  "total_structural_tokens": 60861,
+  "reduction_pct": 79.6,
+  "node_count": 1580,
+  "chars_per_token": 4,
+  "note": "estimativa heuristica (len/4); valores aproximados",
+  "nodes": [
+    {
+      "node_id": "function:app/workers/tasks.py::app.workers.tasks._process_real_reference_batch_job",
+      "type": "function",
+      "file_path": "app/workers/tasks.py",
+      "tokens_raw": 5295,
+      "tokens_structural": 61,
+      "reduction_pct": 98.8
+    },
+    {
+      "node_id": "class:app/application/location_search.py::app.application.location_search.LocationSearchRegistry",
+      "type": "class",
+      "file_path": "app/application/location_search.py",
+      "tokens_raw": 4062,
+      "tokens_structural": 25,
+      "reduction_pct": 99.4
+    },
+    {
+      "node_id": "function:app/core/georeferencing/candidate_pipeline.py::app.core.georeferencing.candidate_pipeline.georeference_from_patch_inputs",
+      "type": "function",
+      "file_path": "app/core/georeferencing/candidate_pipeline.py",
+      "tokens_raw": 3912,
+      "tokens_structural": 87,
+      "reduction_pct": 97.8
+    },
+    {
+      "node_id": "class:app/application/jobs.py::app.application.jobs.JobService",
+      "type": "class",
+      "file_path": "app/application/jobs.py",
+      "tokens_raw": 3033,
+      "tokens_structural": 34,
+      "reduction_pct": 98.9
+    },
+    {
+      "node_id": "class:app/core/ai_matching/matchanything_adapter.py::app.core.ai_matching.matchanything_adapter.MatchAnythingAIMatcher",
+      "type": "class",
+      "file_path": "app/core/ai_matching/matchanything_adapter.py",
+      "tokens_raw": 3023,
+      "tokens_structural": 49,
+      "reduction_pct": 98.4
+    },
+    {
+      "node_id": "class:app/core/ai_matching/efficientloftr_adapter.py::app.core.ai_matching.efficientloftr_adapter.EfficientLoFTRAIMatcher",
+      "type": "class",
+      "file_path": "app/core/ai_matching/efficientloftr_adapter.py",
+      "tokens_raw": 2478,
+      "tokens_structural": 50,
+      "reduction_pct": 98.0
+    },
+    {
+      "node_id": "class:app/core/ai_matching/lightglue_adapter.py::app.core.ai_matching.lightglue_adapter.LightGlueAIMatcher",
+      "type": "class",
+      "file_path": "app/core/ai_matching/lightglue_adapter.py",
+      "tokens_raw": 2082,
+      "tokens_structural": 48,
+      "reduction_pct": 97.7
+    },
+    {
+      "node_id": "function:app/workers/tasks.py::app.workers.tasks._candidate_config_from_payload",
+      "type": "function",
+      "file_path": "app/workers/tasks.py",
+      "tokens_raw": 1830,
+      "tokens_structural": 53,
+      "reduction_pct": 97.1
+    },
+    {
+      "node_id": "function:app/workers/tasks.py::app.workers.tasks._run_batch_bootstrap_recovery",
+      "type": "function",
+      "file_path": "app/workers/tasks.py",
+      "tokens_raw": 1786,
+      "tokens_structural": 123,
+      "reduction_pct": 93.1
+    },
+    {
+      "node_id": "function:app/workers/tasks.py::app.workers.tasks._succeed_real_reference_job",
+      "type": "function",
+      "file_path": "app/workers/tasks.py",
+      "tokens_raw": 1714,
+      "tokens_structural": 74,
+      "reduction_pct": 95.7
+    },
+    {
+      "node_id": "class:app/core/batch_recovery/service.py::app.core.batch_recovery.service.BatchRecoveryService",
+      "type": "class",
+      "file_path": "app/core/batch_recovery/service.py",
+      "tokens_raw": 1685,
+      "tokens_structural": 27,
+      "reduction_pct": 98.4
+    },
+    {
+      "node_id": "function:app/core/ai_matching/config.py::app.core.ai_matching.config.parse_ai_matching_config",
+      "type": "function",
+      "file_path": "app/core/ai_matching/config.py",
+      "tokens_raw": 1601,
+      "tokens_structural": 68,
+      "reduction_pct": 95.8
+    },
+    {
+      "node_id": "method:app/application/jobs.py::app.application.jobs.JobService.create_batch_recovery_job",
+      "type": "method",
+      "file_path": "app/application/jobs.py",
+      "tokens_raw": 1579,
+      "tokens_structural": 130,
+      "reduction_pct": 91.8
+    },
+    {
+      "node_id": "function:app/workers/tasks.py::app.workers.tasks._maybe_add_sprint22_ai_summary",
+      "type": "function",
+      "file_path": "app/workers/tasks.py",
+      "tokens_raw": 1427,
+      "tokens_structural": 53,
+      "reduction_pct": 96.3
+    },
+    {
+      "node_id": "class:app/infra/job_repository.py::app.infra.job_repository.PostgresJobRepository",
+      "type": "class",
+      "file_path": "app/infra/job_repository.py",
+      "tokens_raw": 1413,
+      "tokens_structural": 33,
+      "reduction_pct": 97.7
+    },
+    {
+      "node_id": "function:app/application/reference_context.py::app.application.reference_context.georeference_image_with_context",
+      "type": "function",
+      "file_path": "app/application/reference_context.py",
+      "tokens_raw": 1356,
+      "tokens_structural": 146,
+      "reduction_pct": 89.2
+    },
+    {
+      "node_id": "class:app/application/reference_context.py::app.application.reference_context.ReferenceContextBuilder",
+      "type": "class",
+      "file_path": "app/application/reference_context.py",
+      "tokens_raw": 1306,
+      "tokens_structural": 50,
+      "reduction_pct": 96.2
+    },
+    {
+      "node_id": "method:app/core/batch_recovery/service.py::app.core.batch_recovery.service.BatchRecoveryService.recover",
+      "type": "method",
+      "file_path": "app/core/batch_recovery/service.py",
+      "tokens_raw": 1302,
+      "tokens_structural": 67,
+      "reduction_pct": 94.9
+    },
+    {
+      "node_id": "function:app/workers/tasks.py::app.workers.tasks._run_auto_aoi_fallbacks",
+      "type": "function",
+      "file_path": "app/workers/tasks.py",
+      "tokens_raw": 1271,
+      "tokens_structural": 174,
+      "reduction_pct": 86.3
+    },
+    {
+      "node_id": "function:app/core/georeferencing/candidate_pipeline.py::app.core.georeferencing.candidate_pipeline._match_and_verify",
+      "type": "function",
+      "file_path": "app/core/georeferencing/candidate_pipeline.py",
+      "tokens_raw": 1197,
+      "tokens_structural": 102,
+      "reduction_pct": 91.5
+    },
+    {
+      "node_id": "method:app/application/location_search.py::app.application.location_search.LocationSearchRegistry.search_uploaded_batch",
+      "type": "method",
+      "file_path": "app/application/location_search.py",
+      "tokens_raw": 1187,
+      "tokens_structural": 117,
+      "reduction_pct": 90.1
+    },
+    {
+      "node_id": "function:app/core/search/mbtiles_index.py::app.core.search.mbtiles_index.build_mbtiles_patch_inputs",
+      "type": "function",
+      "file_path": "app/core/search/mbtiles_index.py",
+      "tokens_raw": 1187,
+      "tokens_structural": 192,
+      "reduction_pct": 83.8
+    },
+    {
+      "node_id": "function:app/core/georeferencing/candidate_pipeline.py::app.core.georeferencing.candidate_pipeline._attach_attempt_diagnostics",
+      "type": "function",
+      "file_path": "app/core/georeferencing/candidate_pipeline.py",
+      "tokens_raw": 1186,
+      "tokens_structural": 107,
+      "reduction_pct": 91.0
+    },
+    {
+      "node_id": "method:app/core/ai_matching/efficientloftr_adapter.py::app.core.ai_matching.efficientloftr_adapter.EfficientLoFTRAIMatcher._match_real",
+      "type": "method",
+      "file_path": "app/core/ai_matching/efficientloftr_adapter.py",
+      "tokens_raw": 1171,
+      "tokens_structural": 50,
+      "reduction_pct": 95.7
+    },
+    {
+      "node_id": "function:scripts/smoke_sprint26_production_demo_hardening.py::scripts.smoke_sprint26_production_demo_hardening.main",
+      "type": "function",
+      "file_path": "scripts/smoke_sprint26_production_demo_hardening.py",
+      "tokens_raw": 1147,
+      "tokens_structural": 20,
+      "reduction_pct": 98.3
+    },
+    {
+      "node_id": "class:app/core/reference/mbtiles.py::app.core.reference.mbtiles.MBTilesRenderer",
+      "type": "class",
+      "file_path": "app/core/reference/mbtiles.py",
+      "tokens_raw": 1136,
+      "tokens_structural": 109,
+      "reduction_pct": 90.4
+    },
+    {
+      "node_id": "function:app/core/georeferencing/candidate_pipeline.py::app.core.georeferencing.candidate_pipeline._warp_source_to_tight_georeferenced_output",
+      "type": "function",
+      "file_path": "app/core/georeferencing/candidate_pipeline.py",
+      "tokens_raw": 1113,
+      "tokens_structural": 201,
+      "reduction_pct": 81.9
+    },
+    {
+      "node_id": "class:app/core/config.py::app.core.config.Settings",
+      "type": "class",
+      "file_path": "app/core/config.py",
+      "tokens_raw": 1111,
+      "tokens_structural": 26,
+      "reduction_pct": 97.7
+    },
+    {
+      "node_id": "class:app/core/search/service.py::app.core.search.service.LocationSearchService",
+      "type": "class",
+      "file_path": "app/core/search/service.py",
+      "tokens_raw": 1096,
+      "tokens_structural": 23,
+      "reduction_pct": 97.9
+    },
+    {
+      "node_id": "class:app/core/mosaic/diagnostic.py::app.core.mosaic.diagnostic.DiagnosticMosaicBuilder",
+      "type": "class",
+      "file_path": "app/core/mosaic/diagnostic.py",
+      "tokens_raw": 1054,
+      "tokens_structural": 82,
+      "reduction_pct": 92.2
+    },
+    {
+      "node_id": "function:app/application/reference_context.py::app.application.reference_context.batch_georeference_with_context",
+      "type": "function",
+      "file_path": "app/application/reference_context.py",
+      "tokens_raw": 1039,
+      "tokens_structural": 146,
+      "reduction_pct": 85.9
+    },
+    {
+      "node_id": "function:app/workers/tasks.py::app.workers.tasks._fail_real_reference_without_synthetic_output",
+      "type": "function",
+      "file_path": "app/workers/tasks.py",
+      "tokens_raw": 1024,
+      "tokens_structural": 111,
+      "reduction_pct": 89.2
+    },
+    {
+      "node_id": "class:app/domain/jobs.py::app.domain.jobs.JobRecord",
+      "type": "class",
+      "file_path": "app/domain/jobs.py",
+      "tokens_raw": 1010,
+      "tokens_structural": 35,
+      "reduction_pct": 96.5
+    },
+    {
+      "node_id": "function:app/application/location_search.py::app.application.location_search._write_batch_gpkg",
+      "type": "function",
+      "file_path": "app/application/location_search.py",
+      "tokens_raw": 1006,
+      "tokens_structural": 77,
+      "reduction_pct": 92.3
+    },
+    {
+      "node_id": "function:app/workers/tasks.py::app.workers.tasks.process_georeferencing_job_with_repositories",
+      "type": "function",
+      "file_path": "app/workers/tasks.py",
+      "tokens_raw": 991,
+      "tokens_structural": 62,
+      "reduction_pct": 93.7
+    },
+    {
+      "node_id": "method:app/application/reference_context.py::app.application.reference_context.ReferenceContextBuilder.build",
+      "type": "method",
+      "file_path": "app/application/reference_context.py",
+      "tokens_raw": 988,
+      "tokens_structural": 51,
+      "reduction_pct": 94.8
+    },
+    {
+      "node_id": "function:tests/unit/test_sprint21_6_auto_aoi_final_exports.py::tests.unit.test_sprint21_6_auto_aoi_final_exports._per_image_results",
+      "type": "function",
+      "file_path": "tests/unit/test_sprint21_6_auto_aoi_final_exports.py",
+      "tokens_raw": 972,
+      "tokens_structural": 35,
+      "reduction_pct": 96.4
+    },
+    {
+      "node_id": "function:scripts/smoke_sprint6_exports.py::scripts.smoke_sprint6_exports.main",
+      "type": "function",
+      "file_path": "scripts/smoke_sprint6_exports.py",
+      "tokens_raw": 952,
+      "tokens_structural": 15,
+      "reduction_pct": 98.4
+    },
+    {
+      "node_id": "method:app/core/search/service.py::app.core.search.service.LocationSearchService.search",
+      "type": "method",
+      "file_path": "app/core/search/service.py",
+      "tokens_raw": 948,
+      "tokens_structural": 58,
+      "reduction_pct": 93.9
+    },
+    {
+      "node_id": "function:app/workers/tasks.py::app.workers.tasks._process_real_reference_job",
+      "type": "function",
+      "file_path": "app/workers/tasks.py",
+      "tokens_raw": 923,
+      "tokens_structural": 51,
+      "reduction_pct": 94.5
+    },
+    {
+      "node_id": "function:tests/e2e/test_sprint7_ui_playwright.py::tests.e2e.test_sprint7_ui_playwright.test_minimal_ui_flow_with_mocked_job",
+      "type": "function",
+      "file_path": "tests/e2e/test_sprint7_ui_playwright.py",
+      "tokens_raw": 921,
+      "tokens_structural": 49,
+      "reduction_pct": 94.7
+    },
+    {
+      "node_id": "class:app/core/georeferencing/candidate_pipeline.py::app.core.georeferencing.candidate_pipeline.CandidateAttemptReport",
+      "type": "class",
+      "file_path": "app/core/georeferencing/candidate_pipeline.py",
+      "tokens_raw": 891,
+      "tokens_structural": 31,
+      "reduction_pct": 96.5
+    },
+    {
+      "node_id": "method:app/core/reference/mbtiles.py::app.core.reference.mbtiles.MBTilesRenderer.render",
+      "type": "method",
+      "file_path": "app/core/reference/mbtiles.py",
+      "tokens_raw": 891,
+      "tokens_structural": 34,
+      "reduction_pct": 96.2
+    },
+    {
+      "node_id": "function:app/core/georeferencing/candidate_pipeline.py::app.core.georeferencing.candidate_pipeline._run_ai_retry_for_attempt",
+      "type": "function",
+      "file_path": "app/core/georeferencing/candidate_pipeline.py",
+      "tokens_raw": 889,
+      "tokens_structural": 125,
+      "reduction_pct": 85.9
+    },
+    {
+      "node_id": "class:app/core/cv/strong_verifier.py::app.core.cv.strong_verifier.StrongGeometricVerifier",
+      "type": "class",
+      "file_path": "app/core/cv/strong_verifier.py",
+      "tokens_raw": 861,
+      "tokens_structural": 114,
+      "reduction_pct": 86.8
+    },
+    {
+      "node_id": "class:app/core/search/index.py::app.core.search.index.ReferenceIndexBuilder",
+      "type": "class",
+      "file_path": "app/core/search/index.py",
+      "tokens_raw": 861,
+      "tokens_structural": 25,
+      "reduction_pct": 97.1
+    },
+    {
+      "node_id": "function:app/workers/tasks.py::app.workers.tasks._generate_sprint6_artifacts",
+      "type": "function",
+      "file_path": "app/workers/tasks.py",
+      "tokens_raw": 853,
+      "tokens_structural": 43,
+      "reduction_pct": 95.0
+    },
+    {
+      "node_id": "method:app/core/ai_matching/lightglue_adapter.py::app.core.ai_matching.lightglue_adapter.LightGlueAIMatcher._match_real",
+      "type": "method",
+      "file_path": "app/core/ai_matching/lightglue_adapter.py",
+      "tokens_raw": 850,
+      "tokens_structural": 43,
+      "reduction_pct": 94.9
+    },
+    {
+      "node_id": "class:app/core/reference/wms.py::app.core.reference.wms.WMSGetMapRenderer",
+      "type": "class",
+      "file_path": "app/core/reference/wms.py",
+      "tokens_raw": 850,
+      "tokens_structural": 39,
+      "reduction_pct": 95.4
+    },
+    {
+      "node_id": "class:app/core/ai_matching/config.py::app.core.ai_matching.config.AIMatchingConfig",
+      "type": "class",
+      "file_path": "app/core/ai_matching/config.py",
+      "tokens_raw": 845,
+      "tokens_structural": 24,
+      "reduction_pct": 97.2
+    }
+  ]
+}

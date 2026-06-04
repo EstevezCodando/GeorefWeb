@@ -1,0 +1,13 @@
+{
+  "ai_enabled": true,
+  "ai_policy": "diagnostic_only",
+  "ai_matchers": ["matchanything"],
+  "matchanything_weights_path": "models/matchanything_eloftr/model.safetensors",
+  "matchanything_experimental": true,
+  "matchanything_allow_auto_accept": false,
+  "ai_max_pairs_per_image": 1,
+  "ai_max_seconds_per_pair": 60,
+  "ai_max_image_side": 768,
+  "ai_device": "auto",
+  "ai_fallback_device": "cpu"
+}

@@ -1,0 +1,4763 @@
+{
+  "project": "georref_webservice",
+  "generated_at": "2026-06-04T09:31:10.739627",
+  "stats": {
+    "total_nodes": 7347,
+    "total_edges": 9491,
+    "nodes_by_type": {
+      "project": 1,
+      "file": 333,
+      "note": 97,
+      "concept": 1747,
+      "module": 235,
+      "variable": 1605,
+      "class": 254,
+      "function": 1013,
+      "endpoint": 47,
+      "import": 1702,
+      "method": 313
+    },
+    "edges_by_type": {
+      "contains": 333,
+      "defines": 5311,
+      "imports": 1702,
+      "calls": 2145
+    }
+  },
+  "layers": {},
+  "endpoints": [
+    {
+      "label": "GET /",
+      "http_method": "GET",
+      "path": "/",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "redirect_to_ui",
+          "signature": "def redirect_to_ui() -> RedirectResponse",
+          "file": "app/main.py",
+          "line": 45
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/ai-matching/status",
+      "http_method": "GET",
+      "path": "/status",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "get_ai_matching_status",
+          "signature": "def get_ai_matching_status() -> dict[str, object]",
+          "file": "app/api/ai_matching.py",
+          "line": 21
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "parse_ai_matching_config",
+          "signature": "def parse_ai_matching_config(payload: Mapping[str, object] | None, *, processing_mode: str='balanced') -> AIMatchingConfig",
+          "via": "",
+          "file": "app/core/ai_matching/config.py",
+          "line": 105
+        },
+        {
+          "type": "service_call",
+          "name": "to_json",
+          "signature": "def to_json(self) -> dict[str, Any]",
+          "via": "",
+          "file": "app/domain/jobs.py",
+          "line": 160
+        },
+        {
+          "type": "service_call",
+          "name": "check_ai_matchers",
+          "signature": "def check_ai_matchers(config: AIMatchingConfig | None=None) -> AIMatchingInstallReport",
+          "via": "",
+          "file": "app/core/ai_matching/install_check.py",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/docs/content",
+      "http_method": "GET",
+      "path": "/api/v1/docs/content",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "serve_doc_content",
+          "signature": "def serve_doc_content(path: str) -> str",
+          "file": "app/main.py",
+          "line": 53
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "resolve",
+          "signature": "def resolve(self, job_id: str, name: str) -> Path",
+          "via": "",
+          "file": "app/infra/artifact_storage.py",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/jobs/{job_id}",
+      "http_method": "GET",
+      "path": "/api/v1/jobs/{job_id}",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "get_job",
+          "signature": "def get_job(job_id: str, service: JobServiceDep) -> JobStatusResponse",
+          "file": "app/api/jobs.py",
+          "line": 159
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "from_domain",
+          "signature": "def from_domain(cls, job: JobRecord) -> JobStatusResponse",
+          "via": "",
+          "file": "app/api/schemas/jobs.py",
+          "line": 60
+        },
+        {
+          "type": "service_call",
+          "name": "_get_or_404",
+          "signature": "def _get_or_404(service: JobService, job_id: str) -> JobRecord",
+          "via": "",
+          "file": "app/api/jobs.py",
+          "line": 259
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/jobs/{job_id}/artifacts",
+      "http_method": "GET",
+      "path": "/api/v1/jobs/{job_id}/artifacts",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "list_artifacts",
+          "signature": "def list_artifacts(job_id: str, service: JobServiceDep) -> ArtifactListResponse",
+          "file": "app/api/jobs.py",
+          "line": 179
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_get_or_404",
+          "signature": "def _get_or_404(service: JobService, job_id: str) -> JobRecord",
+          "via": "",
+          "file": "app/api/jobs.py",
+          "line": 259
+        },
+        {
+          "type": "service_call",
+          "name": "to_json",
+          "signature": "def to_json(self) -> dict[str, Any]",
+          "via": "",
+          "file": "app/domain/jobs.py",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/jobs/{job_id}/artifacts.zip",
+      "http_method": "GET",
+      "path": "/api/v1/jobs/{job_id}/artifacts.zip",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "download_all_artifacts",
+          "signature": "def download_all_artifacts(job_id: str, service: JobServiceDep) -> FileResponse",
+          "file": "app/api/jobs.py",
+          "line": 208
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_get_or_404",
+          "signature": "def _get_or_404(service: JobService, job_id: str) -> JobRecord",
+          "via": "",
+          "file": "app/api/jobs.py",
+          "line": 259
+        },
+        {
+          "type": "service_call",
+          "name": "resolve",
+          "signature": "def resolve(self, job_id: str, name: str) -> Path",
+          "via": "",
+          "file": "app/infra/artifact_storage.py",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/jobs/{job_id}/artifacts/{artifact_name}",
+      "http_method": "GET",
+      "path": "/api/v1/jobs/{job_id}/artifacts/{artifact_name}",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "download_artifact",
+          "signature": "def download_artifact(job_id: str, artifact_name: str, service: JobServiceDep) -> FileResponse",
+          "file": "app/api/jobs.py",
+          "line": 191
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_get_or_404",
+          "signature": "def _get_or_404(service: JobService, job_id: str) -> JobRecord",
+          "via": "",
+          "file": "app/api/jobs.py",
+          "line": 259
+        },
+        {
+          "type": "service_call",
+          "name": "resolve",
+          "signature": "def resolve(self, job_id: str, name: str) -> Path",
+          "via": "",
+          "file": "app/infra/artifact_storage.py",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/jobs/{job_id}/logs",
+      "http_method": "GET",
+      "path": "/api/v1/jobs/{job_id}/logs",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "list_logs",
+          "signature": "def list_logs(job_id: str, service: JobServiceDep) -> JobLogListResponse",
+          "file": "app/api/jobs.py",
+          "line": 248
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_get_or_404",
+          "signature": "def _get_or_404(service: JobService, job_id: str) -> JobRecord",
+          "via": "",
+          "file": "app/api/jobs.py",
+          "line": 259
+        },
+        {
+          "type": "service_call",
+          "name": "to_json",
+          "signature": "def to_json(self) -> dict[str, Any]",
+          "via": "",
+          "file": "app/domain/jobs.py",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/jobs/{job_id}/recovery-graph",
+      "http_method": "GET",
+      "path": "/api/v1/jobs/{job_id}/recovery-graph",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "get_recovery_graph",
+          "signature": "def get_recovery_graph(job_id: str, service: JobServiceDep) -> RecoveryGraphResponse",
+          "file": "app/api/jobs.py",
+          "line": 143
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_get_or_404",
+          "signature": "def _get_or_404(service: JobService, job_id: str) -> JobRecord",
+          "via": "",
+          "file": "app/api/jobs.py",
+          "line": 259
+        },
+        {
+          "type": "service_call",
+          "name": "get_recovery_graph",
+          "signature": "def get_recovery_graph(self, job_id: str) -> dict[str, Any]",
+          "via": "",
+          "file": "app/application/jobs.py",
+          "line": 278
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/jobs/{job_id}/recovery-report",
+      "http_method": "GET",
+      "path": "/api/v1/jobs/{job_id}/recovery-report",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "get_recovery_report",
+          "signature": "def get_recovery_report(job_id: str, service: JobServiceDep) -> RecoveryReportResponse",
+          "file": "app/api/jobs.py",
+          "line": 126
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_get_or_404",
+          "signature": "def _get_or_404(service: JobService, job_id: str) -> JobRecord",
+          "via": "",
+          "file": "app/api/jobs.py",
+          "line": 259
+        },
+        {
+          "type": "service_call",
+          "name": "get_recovery_report",
+          "signature": "def get_recovery_report(self, job_id: str) -> dict[str, Any]",
+          "via": "",
+          "file": "app/application/jobs.py",
+          "line": 272
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/location-search/batch-jobs/{job_id}/artifacts.zip",
+      "http_method": "GET",
+      "path": "/api/v1/location-search/batch-jobs/{job_id}/artifacts.zip",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "download_location_batch_artifacts_zip",
+          "signature": "def download_location_batch_artifacts_zip(job_id: str, registry: RegistryDep) -> FileResponse",
+          "file": "app/api/location_search.py",
+          "line": 336
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/location-search/batch-jobs/{job_id}/artifacts/{artifact_name}",
+      "http_method": "GET",
+      "path": "/api/v1/location-search/batch-jobs/{job_id}/artifacts/{artifact_name}",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "download_location_batch_artifact",
+          "signature": "def download_location_batch_artifact(job_id: str, artifact_name: str, registry: RegistryDep) -> FileResponse",
+          "file": "app/api/location_search.py",
+          "line": 326
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_safe_registry_artifact_path",
+          "signature": "def _safe_registry_artifact_path(root: Path, artifact_name: str) -> Path",
+          "via": "",
+          "file": "app/api/location_search.py",
+          "line": 540
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/location-search/indexes",
+      "http_method": "GET",
+      "path": "/api/v1/location-search/indexes",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "list_location_search_indexes",
+          "signature": "def list_location_search_indexes(registry: RegistryDep) -> dict[str, object]",
+          "file": "app/api/location_search.py",
+          "line": 296
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "list_indexes",
+          "signature": "def list_indexes(self) -> tuple[ReferenceIndex, ...]",
+          "via": "",
+          "file": "app/application/location_search.py",
+          "line": 223
+        },
+        {
+          "type": "service_call",
+          "name": "_index_artifacts",
+          "signature": "def _index_artifacts(registry: LocationSearchRegistry, index_id: str) -> list[str]",
+          "via": "",
+          "file": "app/api/location_search.py",
+          "line": 533
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/location-search/indexes/{index_id}/artifacts/{artifact_name}",
+      "http_method": "GET",
+      "path": "/api/v1/location-search/indexes/{index_id}/artifacts/{artifact_name}",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "download_location_index_artifact",
+          "signature": "def download_location_index_artifact(index_id: str, artifact_name: str, registry: RegistryDep) -> FileResponse",
+          "file": "app/api/location_search.py",
+          "line": 316
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_safe_registry_artifact_path",
+          "signature": "def _safe_registry_artifact_path(root: Path, artifact_name: str) -> Path",
+          "via": "",
+          "file": "app/api/location_search.py",
+          "line": 540
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/location-search/prior-gpkg",
+      "http_method": "GET",
+      "path": "/api/v1/location-search/prior-gpkg",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "list_prior_location_gpkg",
+          "signature": "def list_prior_location_gpkg(settings: Annotated[Settings, Depends(get_settings)]) -> dict[str, object]",
+          "file": "app/api/location_search.py",
+          "line": 520
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_prior_gpkg_dir",
+          "signature": "def _prior_gpkg_dir(settings: Settings) -> Path",
+          "via": "",
+          "file": "app/api/location_search.py",
+          "line": 568
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/ops/dashboard",
+      "http_method": "GET",
+      "path": "/dashboard",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "get_dashboard",
+          "signature": "def get_dashboard() -> DashboardResponse",
+          "file": "app/api/observability.py",
+          "line": 33
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "snapshot",
+          "signature": "def snapshot(self, jobs: Sequence[JobRecord]=()) -> DashboardSnapshot",
+          "via": "",
+          "file": "app/core/observability/metrics.py",
+          "line": 65
+        },
+        {
+          "type": "service_call",
+          "name": "record_phase",
+          "signature": "def record_phase(self, phase: str, duration_ms: float, *, status: str='succeeded', job_id: str | None=None, metadata: dict[str, Any] | None=None) -> PhaseMetric",
+          "via": "",
+          "file": "app/core/observability/metrics.py",
+          "line": 46
+        },
+        {
+          "type": "service_call",
+          "name": "to_json",
+          "signature": "def to_json(self) -> dict[str, Any]",
+          "via": "",
+          "file": "app/domain/jobs.py",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/ops/metrics",
+      "http_method": "GET",
+      "path": "/metrics",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "get_metrics",
+          "signature": "def get_metrics() -> dict[str, Any]",
+          "file": "app/api/observability.py",
+          "line": 41
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "snapshot",
+          "signature": "def snapshot(self, jobs: Sequence[JobRecord]=()) -> DashboardSnapshot",
+          "via": "",
+          "file": "app/core/observability/metrics.py",
+          "line": 65
+        },
+        {
+          "type": "service_call",
+          "name": "emit_opentelemetry_metric",
+          "signature": "def emit_opentelemetry_metric(name: str, value: float, attributes: dict[str, Any] | None=None) -> dict[str, Any]",
+          "via": "",
+          "file": "app/core/observability/metrics.py",
+          "line": 123
+        },
+        {
+          "type": "service_call",
+          "name": "to_json",
+          "signature": "def to_json(self) -> dict[str, Any]",
+          "via": "",
+          "file": "app/domain/jobs.py",
+          "line": 160
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/reference-grid/mi-100k",
+      "http_method": "GET",
+      "path": "/mi-100k",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "get_mi_100k_grid",
+          "signature": "def get_mi_100k_grid(settings: SettingsDep) -> dict[str, object]",
+          "file": "app/api/reference_grid.py",
+          "line": 21
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_grid_path",
+          "signature": "def _grid_path() -> Path",
+          "via": "",
+          "file": "app/api/reference_grid.py",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/reference-sources",
+      "http_method": "GET",
+      "path": "",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "list_reference_sources",
+          "signature": "def list_reference_sources() -> ReferenceSourceListResponse",
+          "file": "app/api/reference_sources.py",
+          "line": 34
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "to_json",
+          "signature": "def to_json(self) -> dict[str, Any]",
+          "via": "",
+          "file": "app/domain/jobs.py",
+          "line": 160
+        },
+        {
+          "type": "service_call",
+          "name": "default_reference_sources",
+          "signature": "def default_reference_sources(*, include_demo: bool | None=None) -> tuple[ReferenceSource, ...]",
+          "via": "",
+          "file": "app/core/reference_sources.py",
+          "line": 57
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/runtime/capabilities",
+      "http_method": "GET",
+      "path": "/capabilities",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "get_runtime_capabilities",
+          "signature": "def get_runtime_capabilities() -> RuntimeCapabilitiesResponse",
+          "file": "app/api/runtime.py",
+          "line": 61
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "to_json",
+          "signature": "def to_json(self) -> dict[str, Any]",
+          "via": "",
+          "file": "app/domain/jobs.py",
+          "line": 160
+        },
+        {
+          "type": "service_call",
+          "name": "runtime_capabilities",
+          "signature": "def runtime_capabilities() -> RuntimeCapabilities",
+          "via": "",
+          "file": "app/core/runtime.py",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/tile-cache/jobs/{job_id}/progress",
+      "http_method": "GET",
+      "path": "/jobs/{job_id}/progress",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "get_tile_cache_progress",
+          "signature": "def get_tile_cache_progress(job_id: str, mbtiles_name: str, settings: SettingsDep) -> TileCacheProgressResponse",
+          "file": "app/api/tile_cache.py",
+          "line": 229
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_safe_mbtiles_path",
+          "signature": "def _safe_mbtiles_path(settings: Settings, name: str) -> Path",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 338
+        },
+        {
+          "type": "service_call",
+          "name": "_progress_response",
+          "signature": "def _progress_response(job_id: str, progress: PersistentTileCacheProgress) -> TileCacheProgressResponse",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 92
+        },
+        {
+          "type": "service_call",
+          "name": "read_progress",
+          "signature": "def read_progress(path: Path, *, source_id: str | None=None) -> PersistentTileCacheProgress",
+          "via": "",
+          "file": "app/core/tiling/persistent_cache.py",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/tile-cache/mbtiles",
+      "http_method": "GET",
+      "path": "/mbtiles",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "list_mbtiles",
+          "signature": "def list_mbtiles(settings: SettingsDep) -> MBTilesListResponse",
+          "file": "app/api/tile_cache.py",
+          "line": 256
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_read_mbtiles_metadata",
+          "signature": "def _read_mbtiles_metadata(path: Path) -> dict[str, object]",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 345
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/tile-cache/mbtiles/{name}/metadata",
+      "http_method": "GET",
+      "path": "/mbtiles/{name}/metadata",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "get_mbtiles_metadata",
+          "signature": "def get_mbtiles_metadata(name: str, settings: SettingsDep) -> dict[str, object]",
+          "file": "app/api/tile_cache.py",
+          "line": 273
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_safe_mbtiles_path",
+          "signature": "def _safe_mbtiles_path(settings: Settings, name: str) -> Path",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 338
+        },
+        {
+          "type": "service_call",
+          "name": "_read_mbtiles_metadata",
+          "signature": "def _read_mbtiles_metadata(path: Path) -> dict[str, object]",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 345
+        }
+      ]
+    },
+    {
+      "label": "GET /api/v1/tile-cache/mbtiles/{name}/tiles/{z}/{x}/{y}",
+      "http_method": "GET",
+      "path": "/mbtiles/{name}/tiles/{z}/{x}/{y}",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "get_mbtiles_tile",
+          "signature": "def get_mbtiles_tile(name: str, z: int, x: int, y: int, settings: SettingsDep) -> Response",
+          "file": "app/api/tile_cache.py",
+          "line": 286
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_safe_mbtiles_path",
+          "signature": "def _safe_mbtiles_path(settings: Settings, name: str) -> Path",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 338
+        },
+        {
+          "type": "service_call",
+          "name": "xyz_to_tms_y",
+          "signature": "def xyz_to_tms_y(y: int, zoom: int) -> int",
+          "via": "",
+          "file": "app/core/tiling/math.py",
+          "line": 62
+        },
+        {
+          "type": "service_call",
+          "name": "_format_to_content_type",
+          "signature": "def _format_to_content_type(value: str) -> str",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 411
+        },
+        {
+          "type": "service_call",
+          "name": "_metadata_value",
+          "signature": "def _metadata_value(connection: sqlite3.Connection, key: str) -> str | None",
+          "via": "",
+          "file": "app/core/tiling/persistent_cache.py",
+          "line": 256
+        }
+      ]
+    },
+    {
+      "label": "GET /docs-portal",
+      "http_method": "GET",
+      "path": "/docs-portal",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "redirect_to_docs",
+          "signature": "def redirect_to_docs() -> RedirectResponse",
+          "file": "app/main.py",
+          "line": 49
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "label": "GET /health",
+      "http_method": "GET",
+      "path": "/health",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "health",
+          "signature": "def health() -> HealthResponse",
+          "file": "app/api/health.py",
+          "line": 18
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "get_settings",
+          "signature": "def get_settings() -> Settings",
+          "via": "",
+          "file": "app/core/config.py",
+          "line": 133
+        }
+      ]
+    },
+    {
+      "label": "GET /jobs/{job_id}/recovery-graph",
+      "http_method": "GET",
+      "path": "/jobs/{job_id}/recovery-graph",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "get_recovery_graph_alias",
+          "signature": "def get_recovery_graph_alias(job_id: str, service: JobServiceDep) -> RecoveryGraphResponse",
+          "file": "app/api/jobs.py",
+          "line": 152
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "get_recovery_graph",
+          "signature": "def get_recovery_graph(self, job_id: str) -> dict[str, Any]",
+          "via": "",
+          "file": "app/application/jobs.py",
+          "line": 278
+        }
+      ]
+    },
+    {
+      "label": "GET /jobs/{job_id}/recovery-report",
+      "http_method": "GET",
+      "path": "/jobs/{job_id}/recovery-report",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "get_recovery_report_alias",
+          "signature": "def get_recovery_report_alias(job_id: str, service: JobServiceDep) -> RecoveryReportResponse",
+          "file": "app/api/jobs.py",
+          "line": 135
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "get_recovery_report",
+          "signature": "def get_recovery_report(self, job_id: str) -> dict[str, Any]",
+          "via": "",
+          "file": "app/application/jobs.py",
+          "line": 272
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/ai-matching/status",
+      "http_method": "POST",
+      "path": "/status",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "post_ai_matching_status",
+          "signature": "def post_ai_matching_status(request: AIMatchingStatusRequest) -> dict[str, object]",
+          "file": "app/api/ai_matching.py",
+          "line": 29
+        },
+        {
+          "type": "service_call",
+          "name": "parse_ai_matching_config",
+          "signature": "def parse_ai_matching_config(payload: Mapping[str, object] | None, *, processing_mode: str='balanced') -> AIMatchingConfig",
+          "via": "",
+          "file": "app/core/ai_matching/config.py",
+          "line": 105
+        },
+        {
+          "type": "service_call",
+          "name": "to_json",
+          "signature": "def to_json(self) -> dict[str, Any]",
+          "via": "",
+          "file": "app/domain/jobs.py",
+          "line": 160
+        },
+        {
+          "type": "service_call",
+          "name": "check_ai_matchers",
+          "signature": "def check_ai_matchers(config: AIMatchingConfig | None=None) -> AIMatchingInstallReport",
+          "via": "",
+          "file": "app/core/ai_matching/install_check.py",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/georeferencing/jobs",
+      "http_method": "POST",
+      "path": "/api/v1/georeferencing/jobs",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "create_georeferencing_job",
+          "signature": "def create_georeferencing_job(payload: GeoreferencingJobCreateRequest, service: JobServiceDep) -> JobCreateResponse",
+          "file": "app/api/jobs.py",
+          "line": 65
+        },
+        {
+          "type": "service_call",
+          "name": "validate_reference_selection",
+          "signature": "def validate_reference_selection(reference: dict[str, object], *, accepted_terms: bool) -> tuple[bool, str]",
+          "via": "",
+          "file": "app/core/reference_sources.py",
+          "line": 144
+        },
+        {
+          "type": "service_call",
+          "name": "from_domain",
+          "signature": "def from_domain(cls, job: JobRecord) -> JobStatusResponse",
+          "via": "",
+          "file": "app/api/schemas/jobs.py",
+          "line": 60
+        },
+        {
+          "type": "service_call",
+          "name": "create_georeferencing_job",
+          "signature": "def create_georeferencing_job(self, request_payload: dict[str, Any], *, idempotency_key: str | None=None) -> JobRecord",
+          "via": "",
+          "file": "app/application/jobs.py",
+          "line": 29
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/jobs/{job_id}/cancel",
+      "http_method": "POST",
+      "path": "/api/v1/jobs/{job_id}/cancel",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "cancel_job",
+          "signature": "def cancel_job(job_id: str, service: JobServiceDep) -> JobStatusResponse",
+          "file": "app/api/jobs.py",
+          "line": 167
+        },
+        {
+          "type": "service_call",
+          "name": "from_domain",
+          "signature": "def from_domain(cls, job: JobRecord) -> JobStatusResponse",
+          "via": "",
+          "file": "app/api/schemas/jobs.py",
+          "line": 60
+        },
+        {
+          "type": "service_call",
+          "name": "request_cancel",
+          "signature": "def request_cancel(self, job_id: str) -> JobRecord",
+          "via": "",
+          "file": "app/application/jobs.py",
+          "line": 287
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/jobs/{job_id}/recover-failures",
+      "http_method": "POST",
+      "path": "/api/v1/jobs/{job_id}/recover-failures",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "create_batch_recovery_job",
+          "signature": "def create_batch_recovery_job(job_id: str, payload: BatchRecoveryCreateRequest, service: JobServiceDep) -> JobCreateResponse",
+          "file": "app/api/jobs.py",
+          "line": 104
+        },
+        {
+          "type": "service_call",
+          "name": "from_domain",
+          "signature": "def from_domain(cls, job: JobRecord) -> JobStatusResponse",
+          "via": "",
+          "file": "app/api/schemas/jobs.py",
+          "line": 60
+        },
+        {
+          "type": "service_call",
+          "name": "create_batch_recovery_job",
+          "signature": "def create_batch_recovery_job(self, original_job_id: str, *, config: dict[str, Any] | None=None) -> JobRecord",
+          "via": "",
+          "file": "app/application/jobs.py",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/location-search/batch-jobs",
+      "http_method": "POST",
+      "path": "/api/v1/location-search/batch-jobs",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "create_batch_location_search_job",
+          "signature": "def create_batch_location_search_job(payload: BatchLocationSearchJobRequest, registry: RegistryDep, settings: Annotated[Settings, Depends(get_settings)]) -> BatchLocationSearchJobResponse",
+          "file": "app/api/location_search.py",
+          "line": 421
+        },
+        {
+          "type": "service_call",
+          "name": "_batch_response",
+          "signature": "def _batch_response(result: BatchLocationSearchResult) -> BatchLocationSearchJobResponse",
+          "via": "",
+          "file": "app/api/location_search.py",
+          "line": 557
+        },
+        {
+          "type": "service_call",
+          "name": "_prior_gpkg_path",
+          "signature": "def _prior_gpkg_path(settings: Settings, name: str | None) -> Path | None",
+          "via": "",
+          "file": "app/api/location_search.py",
+          "line": 572
+        },
+        {
+          "type": "service_call",
+          "name": "search_uploaded_batch",
+          "signature": "def search_uploaded_batch(self, *, index_id: str, query_asset_uris: tuple[str, ...], max_candidates_per_image: int=20, cluster_distance_meters: float=5000.0, cluster_distance_degrees: float | None=None, min_images_supporting_cluster: int=2, search_bounds: Bounds | None=None, prior_gpkg_path: Path | None=None, prior_gpkg_mode: str='reuse') -> BatchLocationSearchResult",
+          "via": "",
+          "file": "app/application/location_search.py",
+          "line": 405
+        },
+        {
+          "type": "service_call",
+          "name": "to_domain",
+          "signature": "def to_domain(self) -> Bounds",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/location-search/batch-jobs/{job_id}/auto-aois/preview",
+      "http_method": "POST",
+      "path": "/api/v1/location-search/batch-jobs/{job_id}/auto-aois/preview",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "preview_batch_auto_aois",
+          "signature": "def preview_batch_auto_aois(job_id: str, payload: AutoAoiPreviewRequest, registry: RegistryDep) -> AutoAoiPreviewResponse",
+          "file": "app/api/location_search.py",
+          "line": 450
+        },
+        {
+          "type": "service_call",
+          "name": "load_batch_location_search_result",
+          "signature": "def load_batch_location_search_result(self, job_id: str) -> BatchLocationSearchResult",
+          "via": "",
+          "file": "app/application/location_search.py",
+          "line": 241
+        },
+        {
+          "type": "service_call",
+          "name": "to_json",
+          "signature": "def to_json(self) -> dict[str, Any]",
+          "via": "",
+          "file": "app/domain/jobs.py",
+          "line": 160
+        },
+        {
+          "type": "service_call",
+          "name": "preview_auto_aois_for_batch",
+          "signature": "def preview_auto_aois_for_batch(self, *, job_id: str, original_aoi: Bounds | None, policy: AutoAoiPolicy, artifact_formats: Sequence[str]=()) -> tuple[AutoAoiResult, tuple[str, ...]]",
+          "via": "",
+          "file": "app/application/location_search.py",
+          "line": 274
+        },
+        {
+          "type": "service_call",
+          "name": "to_policy",
+          "signature": "def to_policy(self) -> AutoAoiPolicy",
+          "via": "",
+          "file": "app/api/location_search.py",
+          "line": 112
+        },
+        {
+          "type": "service_call",
+          "name": "to_domain",
+          "signature": "def to_domain(self) -> Bounds",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/location-search/indexes",
+      "http_method": "POST",
+      "path": "/api/v1/location-search/indexes",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "build_reference_index",
+          "signature": "def build_reference_index(payload: BuildReferenceIndexRequest, registry: RegistryDep, settings: Annotated[Settings, Depends(get_settings)]) -> BuildReferenceIndexResponse",
+          "file": "app/api/location_search.py",
+          "line": 210
+        },
+        {
+          "type": "service_call",
+          "name": "build_fixture_index",
+          "signature": "def build_fixture_index(self, index_id: str | None=None) -> ReferenceIndex",
+          "via": "",
+          "file": "app/application/location_search.py",
+          "line": 145
+        },
+        {
+          "type": "service_call",
+          "name": "_real_request_from_payload",
+          "signature": "def _real_request_from_payload(payload: BuildReferenceIndexRequest) -> RealIndexRequest",
+          "via": "",
+          "file": "app/api/location_search.py",
+          "line": 589
+        },
+        {
+          "type": "service_call",
+          "name": "build_real_tile_index",
+          "signature": "def build_real_tile_index(self, *, index_id: str | None, request: RealIndexRequest) -> ReferenceIndex",
+          "via": "",
+          "file": "app/application/location_search.py",
+          "line": 160
+        },
+        {
+          "type": "service_call",
+          "name": "_real_index_cost",
+          "signature": "def _real_index_cost(patch_count: int, max_tiles: int) -> str",
+          "via": "",
+          "file": "app/api/location_search.py",
+          "line": 618
+        },
+        {
+          "type": "service_call",
+          "name": "_index_artifacts",
+          "signature": "def _index_artifacts(registry: LocationSearchRegistry, index_id: str) -> list[str]",
+          "via": "",
+          "file": "app/api/location_search.py",
+          "line": 533
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/location-search/indexes/from-mbtiles",
+      "http_method": "POST",
+      "path": "/api/v1/location-search/indexes/from-mbtiles",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "build_reference_index_from_mbtiles",
+          "signature": "def build_reference_index_from_mbtiles(payload: BuildMBTilesIndexRequest, registry: RegistryDep, settings: Annotated[Settings, Depends(get_settings)]) -> BuildReferenceIndexResponse",
+          "file": "app/api/location_search.py",
+          "line": 247
+        },
+        {
+          "type": "service_call",
+          "name": "build_mbtiles_index",
+          "signature": "def build_mbtiles_index(self, *, index_id: str | None, request: MBTilesIndexRequest) -> ReferenceIndex",
+          "via": "",
+          "file": "app/application/location_search.py",
+          "line": 368
+        },
+        {
+          "type": "service_call",
+          "name": "resolve",
+          "signature": "def resolve(self, job_id: str, name: str) -> Path",
+          "via": "",
+          "file": "app/infra/artifact_storage.py",
+          "line": 57
+        },
+        {
+          "type": "service_call",
+          "name": "_index_artifacts",
+          "signature": "def _index_artifacts(registry: LocationSearchRegistry, index_id: str) -> list[str]",
+          "via": "",
+          "file": "app/api/location_search.py",
+          "line": 533
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/location-search/jobs",
+      "http_method": "POST",
+      "path": "/api/v1/location-search/jobs",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "create_location_search_job",
+          "signature": "def create_location_search_job(payload: LocationSearchJobRequest, registry: RegistryDep, settings: Annotated[Settings, Depends(get_settings)]) -> LocationSearchJobResponse",
+          "file": "app/api/location_search.py",
+          "line": 371
+        },
+        {
+          "type": "service_call",
+          "name": "get_index",
+          "signature": "def get_index(self, index_id: str) -> ReferenceIndex",
+          "via": "",
+          "file": "app/application/location_search.py",
+          "line": 214
+        },
+        {
+          "type": "service_call",
+          "name": "search_uploaded_query",
+          "signature": "def search_uploaded_query(self, *, index_id: str, query_asset_uri: str, max_candidates: int=5, search_bounds: Bounds | None=None) -> LocationSearchResult",
+          "via": "",
+          "file": "app/application/location_search.py",
+          "line": 343
+        },
+        {
+          "type": "service_call",
+          "name": "search_fixture_query",
+          "signature": "def search_fixture_query(self, *, index_id: str, query_kind: str='brasilia', max_candidates: int=5) -> LocationSearchResult",
+          "via": "",
+          "file": "app/application/location_search.py",
+          "line": 320
+        },
+        {
+          "type": "service_call",
+          "name": "to_json",
+          "signature": "def to_json(self) -> dict[str, Any]",
+          "via": "",
+          "file": "app/domain/jobs.py",
+          "line": 160
+        },
+        {
+          "type": "service_call",
+          "name": "to_domain",
+          "signature": "def to_domain(self) -> Bounds",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/location-search/prior-gpkg",
+      "http_method": "POST",
+      "path": "/api/v1/location-search/prior-gpkg",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "upload_prior_location_gpkg",
+          "signature": "async def upload_prior_location_gpkg(settings: Annotated[Settings, Depends(get_settings)], file: Annotated[UploadFile, File()]) -> PriorGpkgUploadResponse",
+          "file": "app/api/location_search.py",
+          "line": 492
+        },
+        {
+          "type": "service_call",
+          "name": "_prior_gpkg_dir",
+          "signature": "def _prior_gpkg_dir(settings: Settings) -> Path",
+          "via": "",
+          "file": "app/api/location_search.py",
+          "line": 568
+        },
+        {
+          "type": "service_call",
+          "name": "resolve",
+          "signature": "def resolve(self, job_id: str, name: str) -> Path",
+          "via": "",
+          "file": "app/infra/artifact_storage.py",
+          "line": 57
+        },
+        {
+          "type": "service_call",
+          "name": "read",
+          "signature": "def read(self) -> bytes",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 141
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/ops/artifacts/expire",
+      "http_method": "POST",
+      "path": "/artifacts/expire",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "expire_old_artifacts",
+          "signature": "def expire_old_artifacts(settings: Annotated[Settings, Depends(get_settings)]) -> ExpireArtifactsResponse",
+          "file": "app/api/observability.py",
+          "line": 52
+        },
+        {
+          "type": "service_call",
+          "name": "expire_artifacts",
+          "signature": "def expire_artifacts(root: Path, *, older_than_days: int, now: datetime | None=None) -> ExpirationResult",
+          "via": "",
+          "file": "app/core/maintenance/artifacts.py",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/ops/backups",
+      "http_method": "POST",
+      "path": "/backups",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "create_backup",
+          "signature": "def create_backup(settings: Annotated[Settings, Depends(get_settings)]) -> BackupResponse",
+          "file": "app/api/observability.py",
+          "line": 67
+        },
+        {
+          "type": "service_call",
+          "name": "backup_directory",
+          "signature": "def backup_directory(source: Path, destination: Path) -> BackupResult",
+          "via": "",
+          "file": "app/core/maintenance/artifacts.py",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/reference-sources/validate",
+      "http_method": "POST",
+      "path": "/validate",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "validate_reference_source",
+          "signature": "def validate_reference_source(payload: ReferenceSourceValidationRequest) -> ReferenceSourceValidationResponse",
+          "file": "app/api/reference_sources.py",
+          "line": 42
+        },
+        {
+          "type": "service_call",
+          "name": "validate_reference_selection",
+          "signature": "def validate_reference_selection(reference: dict[str, object], *, accepted_terms: bool) -> tuple[bool, str]",
+          "via": "",
+          "file": "app/core/reference_sources.py",
+          "line": 144
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/runtime/cleanup",
+      "http_method": "POST",
+      "path": "/cleanup",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "cleanup_runtime_data",
+          "signature": "def cleanup_runtime_data(payload: RuntimeCleanupRequest, settings: Annotated[Settings, Depends(get_settings)]) -> RuntimeCleanupResponse",
+          "file": "app/api/runtime.py",
+          "line": 66
+        },
+        {
+          "type": "service_call",
+          "name": "ensure_directories",
+          "signature": "def ensure_directories(self) -> None",
+          "via": "",
+          "file": "app/core/config.py",
+          "line": 127
+        },
+        {
+          "type": "service_call",
+          "name": "_clear_directory_contents",
+          "signature": "def _clear_directory_contents(path: Path) -> tuple[int, int]",
+          "via": "",
+          "file": "app/api/runtime.py",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/tile-cache/jobs",
+      "http_method": "POST",
+      "path": "/jobs",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "create_tile_cache_job",
+          "signature": "def create_tile_cache_job(payload: TileCacheJobRequest, settings: SettingsDep) -> TileCacheProgressResponse",
+          "file": "app/api/tile_cache.py",
+          "line": 167
+        },
+        {
+          "type": "service_call",
+          "name": "_progress_response",
+          "signature": "def _progress_response(job_id: str, progress: PersistentTileCacheProgress) -> TileCacheProgressResponse",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 92
+        },
+        {
+          "type": "service_call",
+          "name": "_request_from_payload",
+          "signature": "def _request_from_payload(payload: TileCacheJobRequest, settings: Settings) -> TileCacheRequest",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 302
+        },
+        {
+          "type": "service_call",
+          "name": "create_or_resume",
+          "signature": "def create_or_resume(self, request: TileCacheRequest, *, should_cancel: Callable[[], bool] | None=None) -> PersistentTileCacheProgress",
+          "via": "",
+          "file": "app/core/tiling/persistent_cache.py",
+          "line": 59
+        },
+        {
+          "type": "service_call",
+          "name": "_start_tile_cache_background_job",
+          "signature": "def _start_tile_cache_background_job(job_id: str, request: TileCacheRequest) -> None",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 117
+        },
+        {
+          "type": "service_call",
+          "name": "_read_or_empty_progress",
+          "signature": "def _read_or_empty_progress(request: TileCacheRequest, source_id: str) -> PersistentTileCacheProgress",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/tile-cache/jobs/{job_id}/cancel",
+      "http_method": "POST",
+      "path": "/jobs/{job_id}/cancel",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "cancel_tile_cache_job",
+          "signature": "def cancel_tile_cache_job(job_id: str, mbtiles_name: str, settings: SettingsDep) -> TileCacheProgressResponse",
+          "file": "app/api/tile_cache.py",
+          "line": 201
+        },
+        {
+          "type": "service_call",
+          "name": "get",
+          "signature": "def get(self, key: str, default: str) -> str",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 124
+        },
+        {
+          "type": "service_call",
+          "name": "_safe_mbtiles_path",
+          "signature": "def _safe_mbtiles_path(settings: Settings, name: str) -> Path",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 338
+        },
+        {
+          "type": "service_call",
+          "name": "_progress_response",
+          "signature": "def _progress_response(job_id: str, progress: PersistentTileCacheProgress) -> TileCacheProgressResponse",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 92
+        },
+        {
+          "type": "service_call",
+          "name": "read_progress",
+          "signature": "def read_progress(path: Path, *, source_id: str | None=None) -> PersistentTileCacheProgress",
+          "via": "",
+          "file": "app/core/tiling/persistent_cache.py",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/tile-cache/jobs/{job_id}/resume",
+      "http_method": "POST",
+      "path": "/jobs/{job_id}/resume",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "resume_tile_cache_job",
+          "signature": "def resume_tile_cache_job(job_id: str, payload: TileCacheJobRequest, settings: SettingsDep) -> TileCacheProgressResponse",
+          "file": "app/api/tile_cache.py",
+          "line": 184
+        },
+        {
+          "type": "service_call",
+          "name": "_progress_response",
+          "signature": "def _progress_response(job_id: str, progress: PersistentTileCacheProgress) -> TileCacheProgressResponse",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 92
+        },
+        {
+          "type": "service_call",
+          "name": "_request_from_payload",
+          "signature": "def _request_from_payload(payload: TileCacheJobRequest, settings: Settings) -> TileCacheRequest",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 302
+        },
+        {
+          "type": "service_call",
+          "name": "create_or_resume",
+          "signature": "def create_or_resume(self, request: TileCacheRequest, *, should_cancel: Callable[[], bool] | None=None) -> PersistentTileCacheProgress",
+          "via": "",
+          "file": "app/core/tiling/persistent_cache.py",
+          "line": 59
+        },
+        {
+          "type": "service_call",
+          "name": "_start_tile_cache_background_job",
+          "signature": "def _start_tile_cache_background_job(job_id: str, request: TileCacheRequest) -> None",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 117
+        },
+        {
+          "type": "service_call",
+          "name": "_read_or_empty_progress",
+          "signature": "def _read_or_empty_progress(request: TileCacheRequest, source_id: str) -> PersistentTileCacheProgress",
+          "via": "",
+          "file": "app/api/tile_cache.py",
+          "line": 137
+        }
+      ]
+    },
+    {
+      "label": "POST /api/v1/uploads/images",
+      "http_method": "POST",
+      "path": "/images",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "upload_image",
+          "signature": "async def upload_image(settings: Annotated[Settings, Depends(get_settings)], file: Annotated[UploadFile, File()]) -> UploadImageResponse",
+          "file": "app/api/uploads.py",
+          "line": 41
+        },
+        {
+          "type": "service_call",
+          "name": "_safe_filename",
+          "signature": "def _safe_filename(filename: str) -> str",
+          "via": "",
+          "file": "app/api/uploads.py",
+          "line": 35
+        },
+        {
+          "type": "service_call",
+          "name": "scan_file",
+          "signature": "def scan_file(self, path: Path) -> AntivirusScanResult",
+          "via": "",
+          "file": "app/core/security/antivirus.py",
+          "line": 28
+        },
+        {
+          "type": "service_call",
+          "name": "read",
+          "signature": "def read(self) -> bytes",
+          "via": "",
+          "file": "tests/unit/test_reference_renderers.py",
+          "line": 141
+        },
+        {
+          "type": "service_call",
+          "name": "enforce_upload_size",
+          "signature": "def enforce_upload_size(size_bytes: int, max_size_bytes: int) -> None",
+          "via": "",
+          "file": "app/core/security/limits.py",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "label": "POST /jobs/{job_id}/recover-failures",
+      "http_method": "POST",
+      "path": "/jobs/{job_id}/recover-failures",
+      "chain": [
+        {
+          "type": "controller_method",
+          "name": "create_batch_recovery_job_alias",
+          "signature": "def create_batch_recovery_job_alias(job_id: str, payload: BatchRecoveryCreateRequest, service: JobServiceDep) -> JobCreateResponse",
+          "file": "app/api/jobs.py",
+          "line": 117
+        },
+        {
+          "type": "service_call",
+          "name": "create_batch_recovery_job",
+          "signature": "def create_batch_recovery_job(self, original_job_id: str, *, config: dict[str, Any] | None=None) -> JobRecord",
+          "via": "",
+          "file": "app/application/jobs.py",
+          "line": 61
+        }
+      ]
+    }
+  ],
+  "call_chains": [],
+  "files": [
+    {
+      "path": ".claude/skills/api-contract-review/README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "API Contract Review Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/api-contract-review/SKILL.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "API Contract Review Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/architecture-review/README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Architecture Review Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/architecture-review/SKILL.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Architecture Review Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/changelog-generator/README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Changelog Generator"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/changelog-generator/SKILL.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Changelog Generator Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/clean-code/README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Clean Code"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/clean-code/SKILL.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Clean Code Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/concurrency-review/README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Concurrency Review Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/concurrency-review/SKILL.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Concurrency Review Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/context/Skills.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Project Craftsman"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/design-patterns/README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Design Patterns"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/design-patterns/SKILL.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Design Patterns Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/git-commit/README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Git Commit Messages"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/git-commit/SKILL.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Git Commit Message Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/issue-triage/README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Issue Triage"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/issue-triage/SKILL.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Issue Triage Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/performance-smell-detection/README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Performance Smell Detection Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/performance-smell-detection/SKILL.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Performance Smell Detection Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/solid-principles/README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "SOLID Principles"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/solid-principles/SKILL.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "SOLID Principles Skill"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/test-quality/README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Test Quality (JUnit 5 + AssertJ)"
+        }
+      ]
+    },
+    {
+      "path": ".claude/skills/test-quality/SKILL.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Test Quality Skill (JUnit 5 + AssertJ)"
+        }
+      ]
+    },
+    {
+      "path": ".specify/memory/constitution.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Georref Webservice Constitution"
+        }
+      ]
+    },
+    {
+      "path": "CLAUDE.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "CLAUDE.md"
+        }
+      ]
+    },
+    {
+      "path": "README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Georref Webservice — operação local"
+        }
+      ]
+    },
+    {
+      "path": "app/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/api/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/api/ai_matching.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.ai_matching"
+        }
+      ]
+    },
+    {
+      "path": "app/api/health.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.health"
+        }
+      ]
+    },
+    {
+      "path": "app/api/jobs.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.jobs"
+        }
+      ]
+    },
+    {
+      "path": "app/api/location_search.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.location_search"
+        }
+      ]
+    },
+    {
+      "path": "app/api/observability.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.observability"
+        }
+      ]
+    },
+    {
+      "path": "app/api/reference_grid.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.reference_grid"
+        }
+      ]
+    },
+    {
+      "path": "app/api/reference_sources.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.reference_sources"
+        }
+      ]
+    },
+    {
+      "path": "app/api/runtime.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.runtime"
+        }
+      ]
+    },
+    {
+      "path": "app/api/schemas/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.schemas.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/api/schemas/georeferencing.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.schemas.georeferencing"
+        }
+      ]
+    },
+    {
+      "path": "app/api/schemas/jobs.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.schemas.jobs"
+        }
+      ]
+    },
+    {
+      "path": "app/api/tile_cache.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.tile_cache"
+        }
+      ]
+    },
+    {
+      "path": "app/api/uploads.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.api.uploads"
+        }
+      ]
+    },
+    {
+      "path": "app/application/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.application.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/application/cancellation.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.application.cancellation"
+        }
+      ]
+    },
+    {
+      "path": "app/application/jobs.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.application.jobs"
+        }
+      ]
+    },
+    {
+      "path": "app/application/location_search.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.application.location_search"
+        }
+      ]
+    },
+    {
+      "path": "app/application/reference_context.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.application.reference_context"
+        }
+      ]
+    },
+    {
+      "path": "app/core/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/_payload_utils.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core._payload_utils"
+        }
+      ]
+    },
+    {
+      "path": "app/core/ai_matching/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.ai_matching.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/ai_matching/_adapter_utils.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.ai_matching._adapter_utils"
+        }
+      ]
+    },
+    {
+      "path": "app/core/ai_matching/config.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.ai_matching.config"
+        }
+      ]
+    },
+    {
+      "path": "app/core/ai_matching/contracts.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.ai_matching.contracts"
+        }
+      ]
+    },
+    {
+      "path": "app/core/ai_matching/diagnostics.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.ai_matching.diagnostics"
+        }
+      ]
+    },
+    {
+      "path": "app/core/ai_matching/efficientloftr_adapter.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.ai_matching.efficientloftr_adapter"
+        }
+      ]
+    },
+    {
+      "path": "app/core/ai_matching/fake.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.ai_matching.fake"
+        }
+      ]
+    },
+    {
+      "path": "app/core/ai_matching/install_check.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.ai_matching.install_check"
+        }
+      ]
+    },
+    {
+      "path": "app/core/ai_matching/lightglue_adapter.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.ai_matching.lightglue_adapter"
+        }
+      ]
+    },
+    {
+      "path": "app/core/ai_matching/matchanything_adapter.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.ai_matching.matchanything_adapter"
+        }
+      ]
+    },
+    {
+      "path": "app/core/ai_matching/registry.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.ai_matching.registry"
+        }
+      ]
+    },
+    {
+      "path": "app/core/ai_matching/runner.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.ai_matching.runner"
+        }
+      ]
+    },
+    {
+      "path": "app/core/artifacts/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.artifacts.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/artifacts/checksum.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.artifacts.checksum"
+        }
+      ]
+    },
+    {
+      "path": "app/core/artifacts/geojson.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.artifacts.geojson"
+        }
+      ]
+    },
+    {
+      "path": "app/core/artifacts/gpkg.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.artifacts.gpkg"
+        }
+      ]
+    },
+    {
+      "path": "app/core/artifacts/manifest.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.artifacts.manifest"
+        }
+      ]
+    },
+    {
+      "path": "app/core/artifacts/stac.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.artifacts.stac"
+        }
+      ]
+    },
+    {
+      "path": "app/core/auto_aoi/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.auto_aoi.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/auto_aoi/exports.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.auto_aoi.exports"
+        }
+      ]
+    },
+    {
+      "path": "app/core/auto_aoi/geometry.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.auto_aoi.geometry"
+        }
+      ]
+    },
+    {
+      "path": "app/core/auto_aoi/policy.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.auto_aoi.policy"
+        }
+      ]
+    },
+    {
+      "path": "app/core/auto_aoi/service.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.auto_aoi.service"
+        }
+      ]
+    },
+    {
+      "path": "app/core/auto_aoi/types.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.auto_aoi.types"
+        }
+      ]
+    },
+    {
+      "path": "app/core/batch_recovery/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.batch_recovery.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/batch_recovery/catalog.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.batch_recovery.catalog"
+        }
+      ]
+    },
+    {
+      "path": "app/core/batch_recovery/evaluator.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.batch_recovery.evaluator"
+        }
+      ]
+    },
+    {
+      "path": "app/core/batch_recovery/exports.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.batch_recovery.exports"
+        }
+      ]
+    },
+    {
+      "path": "app/core/batch_recovery/selector.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.batch_recovery.selector"
+        }
+      ]
+    },
+    {
+      "path": "app/core/batch_recovery/service.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.batch_recovery.service"
+        }
+      ]
+    },
+    {
+      "path": "app/core/batch_recovery/types.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.batch_recovery.types"
+        }
+      ]
+    },
+    {
+      "path": "app/core/benchmark/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.benchmark.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/benchmark/matchers.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.benchmark.matchers"
+        }
+      ]
+    },
+    {
+      "path": "app/core/config.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.config"
+        }
+      ]
+    },
+    {
+      "path": "app/core/cv/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.cv.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/cv/feature_cache.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.cv.feature_cache"
+        }
+      ]
+    },
+    {
+      "path": "app/core/cv/features.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.cv.features"
+        }
+      ]
+    },
+    {
+      "path": "app/core/cv/homography.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.cv.homography"
+        }
+      ]
+    },
+    {
+      "path": "app/core/cv/image_utils.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.cv.image_utils"
+        }
+      ]
+    },
+    {
+      "path": "app/core/cv/logging.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.cv.logging"
+        }
+      ]
+    },
+    {
+      "path": "app/core/cv/matching.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.cv.matching"
+        }
+      ]
+    },
+    {
+      "path": "app/core/cv/pipeline.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.cv.pipeline"
+        }
+      ]
+    },
+    {
+      "path": "app/core/cv/preprocessing.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.cv.preprocessing"
+        }
+      ]
+    },
+    {
+      "path": "app/core/cv/strong_verifier.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.cv.strong_verifier"
+        }
+      ]
+    },
+    {
+      "path": "app/core/cv/types.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.cv.types"
+        }
+      ]
+    },
+    {
+      "path": "app/core/cv/verifier.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.cv.verifier"
+        }
+      ]
+    },
+    {
+      "path": "app/core/georeferencing/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.georeferencing.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/georeferencing/candidate_pipeline.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.georeferencing.candidate_pipeline"
+        }
+      ]
+    },
+    {
+      "path": "app/core/maintenance/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.maintenance.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/maintenance/artifacts.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.maintenance.artifacts"
+        }
+      ]
+    },
+    {
+      "path": "app/core/maintenance/audit.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.maintenance.audit"
+        }
+      ]
+    },
+    {
+      "path": "app/core/mosaic/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.mosaic.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/mosaic/diagnostic.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.mosaic.diagnostic"
+        }
+      ]
+    },
+    {
+      "path": "app/core/mosaic/types.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.mosaic.types"
+        }
+      ]
+    },
+    {
+      "path": "app/core/observability/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.observability.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/observability/metrics.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.observability.metrics"
+        }
+      ]
+    },
+    {
+      "path": "app/core/observability/types.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.observability.types"
+        }
+      ]
+    },
+    {
+      "path": "app/core/raster/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.raster.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/raster/cog.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.raster.cog"
+        }
+      ]
+    },
+    {
+      "path": "app/core/raster/geotiff.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.raster.geotiff"
+        }
+      ]
+    },
+    {
+      "path": "app/core/raster/warp.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.raster.warp"
+        }
+      ]
+    },
+    {
+      "path": "app/core/reference/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.reference.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/reference/cache.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.reference.cache"
+        }
+      ]
+    },
+    {
+      "path": "app/core/reference/mbtiles.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.reference.mbtiles"
+        }
+      ]
+    },
+    {
+      "path": "app/core/reference/normalization.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.reference.normalization"
+        }
+      ]
+    },
+    {
+      "path": "app/core/reference/raster.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.reference.raster"
+        }
+      ]
+    },
+    {
+      "path": "app/core/reference/types.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.reference.types"
+        }
+      ]
+    },
+    {
+      "path": "app/core/reference/wms.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.reference.wms"
+        }
+      ]
+    },
+    {
+      "path": "app/core/reference_sources.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.reference_sources"
+        }
+      ]
+    },
+    {
+      "path": "app/core/runtime.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.runtime"
+        }
+      ]
+    },
+    {
+      "path": "app/core/search/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.search.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/search/exports.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.search.exports"
+        }
+      ]
+    },
+    {
+      "path": "app/core/search/index.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.search.index"
+        }
+      ]
+    },
+    {
+      "path": "app/core/search/mbtiles_index.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.search.mbtiles_index"
+        }
+      ]
+    },
+    {
+      "path": "app/core/search/mock_tiles.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.search.mock_tiles"
+        }
+      ]
+    },
+    {
+      "path": "app/core/search/service.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.search.service"
+        }
+      ]
+    },
+    {
+      "path": "app/core/search/tile_index.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.search.tile_index"
+        }
+      ]
+    },
+    {
+      "path": "app/core/search/types.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.search.types"
+        }
+      ]
+    },
+    {
+      "path": "app/core/security/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.security.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/security/antivirus.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.security.antivirus"
+        }
+      ]
+    },
+    {
+      "path": "app/core/security/limits.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.security.limits"
+        }
+      ]
+    },
+    {
+      "path": "app/core/security/redaction.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.security.redaction"
+        }
+      ]
+    },
+    {
+      "path": "app/core/tiling/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.tiling.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/core/tiling/cache.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.tiling.cache"
+        }
+      ]
+    },
+    {
+      "path": "app/core/tiling/fetcher.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.tiling.fetcher"
+        }
+      ]
+    },
+    {
+      "path": "app/core/tiling/math.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.tiling.math"
+        }
+      ]
+    },
+    {
+      "path": "app/core/tiling/mbtiles_writer.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.tiling.mbtiles_writer"
+        }
+      ]
+    },
+    {
+      "path": "app/core/tiling/persistent_cache.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.tiling.persistent_cache"
+        }
+      ]
+    },
+    {
+      "path": "app/core/tiling/types.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.core.tiling.types"
+        }
+      ]
+    },
+    {
+      "path": "app/domain/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.domain.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/domain/assets.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.domain.assets"
+        }
+      ]
+    },
+    {
+      "path": "app/domain/context.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.domain.context"
+        }
+      ]
+    },
+    {
+      "path": "app/domain/geometry.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.domain.geometry"
+        }
+      ]
+    },
+    {
+      "path": "app/domain/georeferencing.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.domain.georeferencing"
+        }
+      ]
+    },
+    {
+      "path": "app/domain/jobs.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.domain.jobs"
+        }
+      ]
+    },
+    {
+      "path": "app/domain/matching.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.domain.matching"
+        }
+      ]
+    },
+    {
+      "path": "app/domain/status.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.domain.status"
+        }
+      ]
+    },
+    {
+      "path": "app/infra/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.infra.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/infra/artifact_storage.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.infra.artifact_storage"
+        }
+      ]
+    },
+    {
+      "path": "app/infra/job_repository.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.infra.job_repository"
+        }
+      ]
+    },
+    {
+      "path": "app/infra/workdir.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.infra.workdir"
+        }
+      ]
+    },
+    {
+      "path": "app/main.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.main"
+        }
+      ]
+    },
+    {
+      "path": "app/web/static/app.js",
+      "symbols": []
+    },
+    {
+      "path": "app/workers/README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Workers"
+        }
+      ]
+    },
+    {
+      "path": "app/workers/__init__.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.workers.__init__"
+        }
+      ]
+    },
+    {
+      "path": "app/workers/celery_app.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.workers.celery_app"
+        }
+      ]
+    },
+    {
+      "path": "app/workers/tasks.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "app.workers.tasks"
+        }
+      ]
+    },
+    {
+      "path": "docs/API_REFERENCE.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Referência de API — Georref Webservice"
+        }
+      ]
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Arquitetura — Georref Webservice"
+        }
+      ]
+    },
+    {
+      "path": "docs/COMPONENT_DIAGRAM.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Diagrama de Componentes — Georref Webservice"
+        }
+      ]
+    },
+    {
+      "path": "docs/CONTEXT_DIAGRAM.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Diagrama de Contexto e Container — Georref Webservice"
+        }
+      ]
+    },
+    {
+      "path": "docs/CONTRIBUTING.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Guia de Contribuição — Georref Webservice"
+        }
+      ]
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Guia de Implantação — Georref Webservice"
+        }
+      ]
+    },
+    {
+      "path": "docs/DOMAIN_LAYERS_DIAGRAM.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Diagrama de Camadas — Georref Webservice"
+        }
+      ]
+    },
+    {
+      "path": "docs/DOMAIN_MODEL.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Modelo de Domínio — Georref Webservice"
+        }
+      ]
+    },
+    {
+      "path": "docs/PATCH_29_1_ATTEMPT_BUDGET_CANCELAMENTO.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Patch 29.1 — Cancelamento de job e orçamento adaptativo de tentativas"
+        }
+      ]
+    },
+    {
+      "path": "docs/PATCH_SPRINT_15_1.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Patch Sprint 15.1 — Fontes reais, quadkey Bing e bloqueio de COG sintético"
+        }
+      ]
+    },
+    {
+      "path": "docs/PATCH_SPRINT_15_2.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Patch Sprint 15.2 — Busca fixture marcada como demo"
+        }
+      ]
+    },
+    {
+      "path": "docs/PATCH_SPRINT_18_1_UI_UX.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Patch Sprint 18.1 — UI/UX de referência local, AOI e escala final"
+        }
+      ]
+    },
+    {
+      "path": "docs/PATCH_SPRINT_18_2.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Patch Sprint 18.2 — Recovery seguro, AOI explícita e progresso MBTiles"
+        }
+      ]
+    },
+    {
+      "path": "docs/PATCH_SPRINT_18_3.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 18.3 — Georreferenciamento real em lote, mosaico local e progresso por imagem"
+        }
+      ]
+    },
+    {
+      "path": "docs/PATCH_SPRINT_18_4.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Patch Sprint 18.4 — AOI Web Mercator, referência MBTiles local e nomes de saída"
+        }
+      ]
+    },
+    {
+      "path": "docs/PATCH_SPRINT_18_4E.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "PATCH SPRINT 18 4E"
+        }
+      ]
+    },
+    {
+      "path": "docs/PATCH_SPRINT_18_4F.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Patch Sprint 18.4f — MBTiles no mapa, grade MI 100k, z15 padrão, cache cancelável e correção MBTiles/QGIS"
+        }
+      ]
+    },
+    {
+      "path": "docs/PATCH_SPRINT_18_4_MERCATOR_GPKG_UI.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Patch Sprint 18.4 — Web Mercator operacional, GPKG de busca provável e UI de consenso"
+        }
+      ]
+    },
+    {
+      "path": "docs/README_HISTORICO_SPRINTS.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Histórico técnico consolidado até o Sprint 28"
+        }
+      ]
+    },
+    {
+      "path": "docs/SECURITY.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Segurança — Georref Webservice"
+        }
+      ]
+    },
+    {
+      "path": "docs/SEQUENCE_DIAGRAMS.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Diagramas de Sequência — Georref Webservice"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_0.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 0 — Fundação do repositório e CI"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_1.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 1 — Domínio e contratos serializáveis"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_10.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 10 — Matchers IA isolados"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_11.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 11 — Verificador geométrico forte"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_12.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 12 — Recuperação iterativa de falhas por propagação de referência do lote"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_13.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 13 — Busca nacional por localização provável"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_14.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 14 — Observabilidade, custos e segurança operacional"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_15.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 15 — UI operacional v2 com mapa real, lote e fontes validadas"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_16A.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 16A — Busca real por índice de referência tileado"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_16B.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 16B — Georreferenciamento real a partir de candidatos e COG final"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_17.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 17 — Cache MBTiles persistente e busca provável multi-imagem"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_18.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 18 — Separação Produção/Demo e endurecimento do fluxo operacional"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_2.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 2 — Núcleo clássico de georreferenciamento"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_20.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 20 — Consolidação 19.4g/19.5, guarda WMS e diagnóstico visual completo por tentativa"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_21.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 21 — modos Diagnóstico e Bootstrap intralote"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_21_patch_21_1.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 21 — modos Diagnóstico e Bootstrap intralote"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_21_patch_21_2.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 21 — modos Diagnóstico e Bootstrap intralote"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_21_patch_21_3.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 21 — modos Diagnóstico e Bootstrap intralote"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_21_patch_21_4.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 21 — modos Diagnóstico e Bootstrap intralote"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_21_patch_21_5.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 21 — modos Diagnóstico e Bootstrap intralote"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_21_patch_21_6.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 21 — modos Diagnóstico e Bootstrap intralote"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_21_patch_21_7.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 21 — modos Diagnóstico e Bootstrap intralote"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_22.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "SPRINT 22"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_23.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 23 — LightGlue Real Adapter"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_24.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 24 — EfficientLoFTR Adapter and Semi-Dense Matching"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_25.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 25 — MatchAnything Experimental Diagnostic Mode"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_25_1.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Patch 25.1 — MatchAnything via Hugging Face/Transformers"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_29.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 29 — README objetivo e pacote final de validação local"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_3.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 3 — Renderização de referência independente de QGIS"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_31_REPAGINACAO_FRONTEND_UI_UX.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 31 — Repaginação frontend UI/UX operacional"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_4.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 4 — ReferenceContext e lote eficiente"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_5.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 5 — API assíncrona e fila de jobs"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_6.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 6 — Exportação COG, GeoJSON, GPKG, manifesto e STAC-like"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_7.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 7 — UI web mínima"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_8.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 8 — Mosaico não georreferenciado v2"
+        }
+      ]
+    },
+    {
+      "path": "docs/SPRINT_9.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Sprint 9 — Cache MBTiles e fontes WMS/WMTS/XYZ"
+        }
+      ]
+    },
+    {
+      "path": "docs/USE_CASES.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Casos de Uso — Georref Webservice"
+        }
+      ]
+    },
+    {
+      "path": "scripts/check_ai_install.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.check_ai_install"
+        }
+      ]
+    },
+    {
+      "path": "scripts/check_ai_matchers.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.check_ai_matchers"
+        }
+      ]
+    },
+    {
+      "path": "scripts/precache_lightglue.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.precache_lightglue"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_patch29_1_attempt_budget.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_patch29_1_attempt_budget"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_patch29_2_scale_ai_ui.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_patch29_2_scale_ai_ui"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_patch29_3_strategy_recovery.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_patch29_3_strategy_recovery"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint10_ai_guardrails.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint10_ai_guardrails"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint10_ai_matchers.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint10_ai_matchers"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint11_strong_verifier.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint11_strong_verifier"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint11_strong_verifier_rejections.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint11_strong_verifier_rejections"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint12_batch_recovery.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint12_batch_recovery"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint12_batch_recovery_limits.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint12_batch_recovery_limits"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint13_location_search.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint13_location_search"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint13_location_search_guardrails.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint13_location_search_guardrails"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint14_ai_install_check.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint14_ai_install_check"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint14_observability_security.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint14_observability_security"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint15_real_source_guardrails.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint15_real_source_guardrails"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint15_ui_batch_flow.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint15_ui_batch_flow"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint15_ui_sources.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint15_ui_sources"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint16_real_location_search.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint16_real_location_search"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint16b_candidate_georeferencing.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint16b_candidate_georeferencing"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint17_batch_location_search.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint17_batch_location_search"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint17_location_exports.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint17_location_exports"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint17_mbtiles_cache_resume.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint17_mbtiles_cache_resume"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint18_2_recovery_mbtiles_ui.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint18_2_recovery_mbtiles_ui"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint18_3_batch_progress.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint18_3_batch_progress"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint18_4_mercator_gpkg_ui.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint18_4_mercator_gpkg_ui"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint18_4_ui_reference_outputs.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint18_4_ui_reference_outputs"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint18_4f_mbtiles_grid.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint18_4f_mbtiles_grid"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint18_production_hardening.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint18_production_hardening"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint18_ui_ux.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint18_ui_ux"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint2.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint2"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint20_attempt_diagnostics.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint20_attempt_diagnostics"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint20_ui_reference_guard.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint20_ui_reference_guard"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint21_auto_aoi.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint21_auto_aoi"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint21_modes.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint21_modes"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint22_ai_contract.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint22_ai_contract"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint23_lightglue_adapter.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint23_lightglue_adapter"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint24_efficientloftr_adapter.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint24_efficientloftr_adapter"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint25_2_location_search_aoi_bounds.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint25_2_location_search_aoi_bounds"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint25_matchanything_adapter.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint25_matchanything_adapter"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint26_production_demo_hardening.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint26_production_demo_hardening"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint27_ai_cache_and_presets.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint27_ai_cache_and_presets"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint28_ui_tutorial_ai_status.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint28_ui_tutorial_ai_status"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint29_readme_operational.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint29_readme_operational"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint2_blank.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint2_blank"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint31_ui_layout_contract.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint31_ui_layout_contract"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint3_mbtiles.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint3_mbtiles"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint3_raster_cache.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint3_raster_cache"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint3_wms_mock.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint3_wms_mock"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint4_batch_context.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint4_batch_context"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint4_cancel.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint4_cancel"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint5_api_lifecycle.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint5_api_lifecycle"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint5_download_artifact.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint5_download_artifact"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint5_openapi.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint5_openapi"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint6_exports.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint6_exports"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint7_ui.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint7_ui"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint8_mosaic.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint8_mosaic"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint8_mosaic_rejections.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint8_mosaic_rejections"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint9_tile_cache.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint9_tile_cache"
+        }
+      ]
+    },
+    {
+      "path": "scripts/smoke_sprint9_tile_cache_guardrails.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "scripts.smoke_sprint9_tile_cache_guardrails"
+        }
+      ]
+    },
+    {
+      "path": "specs/001-georref-operational-baseline/checklists/implementation-readiness.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Implementation Readiness Checklist: Georref Operational Baseline"
+        }
+      ]
+    },
+    {
+      "path": "specs/001-georref-operational-baseline/checklists/requirements.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Specification Quality Checklist: Georref Operational Baseline"
+        }
+      ]
+    },
+    {
+      "path": "specs/001-georref-operational-baseline/contracts/api.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "API Contract: Georref Operational Baseline"
+        }
+      ]
+    },
+    {
+      "path": "specs/001-georref-operational-baseline/contracts/artifacts-and-worker.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Worker and Artifact Contract: Georref Operational Baseline"
+        }
+      ]
+    },
+    {
+      "path": "specs/001-georref-operational-baseline/contracts/ui.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "UI Contract: Georref Operational Baseline"
+        }
+      ]
+    },
+    {
+      "path": "specs/001-georref-operational-baseline/data-model.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Data Model: Georref Operational Baseline"
+        }
+      ]
+    },
+    {
+      "path": "specs/001-georref-operational-baseline/plan.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Implementation Plan: Georref Operational Baseline"
+        }
+      ]
+    },
+    {
+      "path": "specs/001-georref-operational-baseline/quickstart.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Quickstart: Georref Operational Baseline"
+        }
+      ]
+    },
+    {
+      "path": "specs/001-georref-operational-baseline/research.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Research: Georref Operational Baseline"
+        }
+      ]
+    },
+    {
+      "path": "specs/001-georref-operational-baseline/spec.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Feature Specification: Georref Operational Baseline"
+        }
+      ]
+    },
+    {
+      "path": "specs/001-georref-operational-baseline/tasks.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Tasks: Georref Operational Baseline"
+        }
+      ]
+    },
+    {
+      "path": "tests/e2e/test_sprint7_ui_playwright.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.e2e.test_sprint7_ui_playwright"
+        }
+      ]
+    },
+    {
+      "path": "tests/fixtures/synthetic/README.md",
+      "symbols": [
+        {
+          "type": "note",
+          "name": "Fixtures sintéticas"
+        }
+      ]
+    },
+    {
+      "path": "tests/integration/test_health.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.integration.test_health"
+        }
+      ]
+    },
+    {
+      "path": "tests/integration/test_jobs_api.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.integration.test_jobs_api"
+        }
+      ]
+    },
+    {
+      "path": "tests/integration/test_sprint13_location_search_api.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.integration.test_sprint13_location_search_api"
+        }
+      ]
+    },
+    {
+      "path": "tests/integration/test_sprint14_ops_api.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.integration.test_sprint14_ops_api"
+        }
+      ]
+    },
+    {
+      "path": "tests/integration/test_sprint15_real_source_guardrails.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.integration.test_sprint15_real_source_guardrails"
+        }
+      ]
+    },
+    {
+      "path": "tests/integration/test_sprint15_reference_sources_api.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.integration.test_sprint15_reference_sources_api"
+        }
+      ]
+    },
+    {
+      "path": "tests/integration/test_sprint16_location_search_api.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.integration.test_sprint16_location_search_api"
+        }
+      ]
+    },
+    {
+      "path": "tests/integration/test_sprint16b_georeference_from_candidates.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.integration.test_sprint16b_georeference_from_candidates"
+        }
+      ]
+    },
+    {
+      "path": "tests/integration/test_sprint17_batch_location_search.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.integration.test_sprint17_batch_location_search"
+        }
+      ]
+    },
+    {
+      "path": "tests/integration/test_sprint18_2_recovery_mbtiles_ui.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.integration.test_sprint18_2_recovery_mbtiles_ui"
+        }
+      ]
+    },
+    {
+      "path": "tests/integration/test_sprint18_production_hardening.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.integration.test_sprint18_production_hardening"
+        }
+      ]
+    },
+    {
+      "path": "tests/integration/test_sprint21_2_auto_aoi_preview_api.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.integration.test_sprint21_2_auto_aoi_preview_api"
+        }
+      ]
+    },
+    {
+      "path": "tests/integration/test_sprint7_uploads_ui.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.integration.test_sprint7_uploads_ui"
+        }
+      ]
+    },
+    {
+      "path": "tests/test_import.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.test_import"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_classical_pipeline.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_classical_pipeline"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_config.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_config"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_core_import_boundaries.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_core_import_boundaries"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_domain_import_boundaries.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_domain_import_boundaries"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_geometry_contracts.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_geometry_contracts"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_jobs_service.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_jobs_service"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_raster_ops.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_raster_ops"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_reference_context_batch.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_reference_context_batch"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_reference_context_schema.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_reference_context_schema"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_reference_renderers.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_reference_renderers"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint10_ai_matchers.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint10_ai_matchers"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint11_strong_verifier.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint11_strong_verifier"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint12_batch_recovery.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint12_batch_recovery"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint13_location_search.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint13_location_search"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint14_observability_security.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint14_observability_security"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint15_reference_sources.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint15_reference_sources"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint16_real_location_search.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint16_real_location_search"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint16b_candidate_georeferencing.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint16b_candidate_georeferencing"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint17_tile_cache_resume.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint17_tile_cache_resume"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint18_3_candidate_pipeline.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint18_3_candidate_pipeline"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint19_1_output_warp.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint19_1_output_warp"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint19_2_batch_retry.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint19_2_batch_retry"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint19_preprocessing_mosaic_cache.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint19_preprocessing_mosaic_cache"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint21_1_auto_aoi.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint21_1_auto_aoi"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint21_2_auto_aoi_policy_modes.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint21_2_auto_aoi_policy_modes"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint21_4_auto_aoi_worker_helpers.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint21_4_auto_aoi_worker_helpers"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint21_5_mbtiles_spatial_filter.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint21_5_mbtiles_spatial_filter"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint21_6_auto_aoi_final_exports.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint21_6_auto_aoi_final_exports"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint6_artifacts.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint6_artifacts"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint8_mosaic.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint8_mosaic"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_sprint9_tile_cache.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_sprint9_tile_cache"
+        }
+      ]
+    },
+    {
+      "path": "tests/unit/test_workdir.py",
+      "symbols": [
+        {
+          "type": "module",
+          "name": "tests.unit.test_workdir"
+        }
+      ]
+    }
+  ]
+}

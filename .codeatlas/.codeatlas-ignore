@@ -1,0 +1,9 @@
+# Padroes de arquivos ignorados pelo scanner (sintaxe .gitignore)
+__pycache__/
+*.pyc
+.git/
+.venv/
+node_modules/
+dist/
+build/
+.codeatlas/

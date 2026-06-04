@@ -1,0 +1,96 @@
+```mermaid
+flowchart TD
+
+    %% Estilos
+    classDef classNode fill:#4A90D9,stroke:#2c6fad,color:#fff
+    classDef funcNode fill:#50C878,stroke:#2d8a50,color:#fff
+    classDef methodNode fill:#90EE90,stroke:#4a8f4a,color:#000
+    classDef moduleNode fill:#9B59B6,stroke:#6c3483,color:#fff
+    classDef noteNode fill:#F4D03F,stroke:#b7950b,color:#000
+    classDef conceptNode fill:#F0A500,stroke:#b07a00,color:#000
+    classDef decisionNode fill:#E74C3C,stroke:#a93226,color:#fff
+
+    %% Nos
+    class_app_api_ai_matching_py__app_api_ai_matching_AIMatching["AIMatchingStatusRequest"]:::classNode
+    class_app_api_health_py__app_api_health_HealthResponse["HealthResponse"]:::classNode
+    class_app_api_jobs_py__app_api_jobs_CeleryJobEnqueuer["CeleryJobEnqueuer"]:::classNode
+    class_app_api_location_search_py__app_api_location_search_Bo["BoundsSchema"]:::classNode
+    class_app_api_location_search_py__app_api_location_search_Bu["BuildReferenceIndexRequest"]:::classNode
+    class_app_api_location_search_py__app_api_location_search_Bu["BuildMBTilesIndexRequest"]:::classNode
+    class_app_api_location_search_py__app_api_location_search_Ba["BatchLocationSearchJobRequest"]:::classNode
+    class_app_api_location_search_py__app_api_location_search_Ba["BatchLocationSearchJobResponse"]:::classNode
+    class_app_api_location_search_py__app_api_location_search_Au["AutoAoiPreviewRequest"]:::classNode
+    class_app_api_location_search_py__app_api_location_search_Au["AutoAoiPreviewResponse"]:::classNode
+    class_app_api_location_search_py__app_api_location_search_Bu["BuildReferenceIndexResponse"]:::classNode
+    class_app_api_location_search_py__app_api_location_search_Re["ReferenceIndexCatalogItem"]:::classNode
+    class_app_api_location_search_py__app_api_location_search_Lo["LocationSearchJobRequest"]:::classNode
+    class_app_api_location_search_py__app_api_location_search_Lo["LocationSearchJobResponse"]:::classNode
+    class_app_api_location_search_py__app_api_location_search_Pr["PriorGpkgUploadResponse"]:::classNode
+    class_app_api_observability_py__app_api_observability_Dashbo["DashboardResponse"]:::classNode
+    class_app_api_observability_py__app_api_observability_Expire["ExpireArtifactsResponse"]:::classNode
+    class_app_api_observability_py__app_api_observability_Backup["BackupResponse"]:::classNode
+    class_app_api_reference_sources_py__app_api_reference_source["ReferenceSourceListResponse"]:::classNode
+    class_app_api_reference_sources_py__app_api_reference_source["ReferenceSourceValidationRequest"]:::classNode
+    class_app_api_reference_sources_py__app_api_reference_source["ReferenceSourceValidationResponse"]:::classNode
+    class_app_api_runtime_py__app_api_runtime_RuntimeCapabilitie["RuntimeCapabilitiesResponse"]:::classNode
+    class_app_api_runtime_py__app_api_runtime_RuntimeCleanupRequ["RuntimeCleanupRequest"]:::classNode
+    class_app_api_runtime_py__app_api_runtime_RuntimeCleanupResp["RuntimeCleanupResponse"]:::classNode
+    class_app_api_schemas_georeferencing_py__app_api_schemas_geo["BoundsSchema"]:::classNode
+    class_app_api_schemas_georeferencing_py__app_api_schemas_geo["GeoPolygonSchema"]:::classNode
+    class_app_api_schemas_georeferencing_py__app_api_schemas_geo["ImageAssetSchema"]:::classNode
+    class_app_api_schemas_georeferencing_py__app_api_schemas_geo["ReferenceAssetSchema"]:::classNode
+    class_app_api_schemas_georeferencing_py__app_api_schemas_geo["ReferenceContextSchema"]:::classNode
+    class_app_api_schemas_georeferencing_py__app_api_schemas_geo["MatchCandidateSchema"]:::classNode
+    class_app_api_schemas_georeferencing_py__app_api_schemas_geo["MatchSetSchema"]:::classNode
+    class_app_api_schemas_georeferencing_py__app_api_schemas_geo["GeoreferenceResultSchema"]:::classNode
+    class_app_api_schemas_jobs_py__app_api_schemas_jobs_Georefer["GeoreferencingJobCreateRequest"]:::classNode
+    class_app_api_schemas_jobs_py__app_api_schemas_jobs_JobCreat["JobCreateResponse"]:::classNode
+    class_app_api_schemas_jobs_py__app_api_schemas_jobs_Artifact["ArtifactSchema"]:::classNode
+    class_app_api_schemas_jobs_py__app_api_schemas_jobs_JobEvent["JobEventSchema"]:::classNode
+    class_app_api_schemas_jobs_py__app_api_schemas_jobs_JobStatu["JobStatusResponse"]:::classNode
+    class_app_api_schemas_jobs_py__app_api_schemas_jobs_Artifact["ArtifactListResponse"]:::classNode
+    class_app_api_schemas_jobs_py__app_api_schemas_jobs_JobLogLi["JobLogListResponse"]:::classNode
+    class_app_api_schemas_jobs_py__app_api_schemas_jobs_BatchRec["BatchRecoveryCreateRequest"]:::classNode
+    class_app_api_schemas_jobs_py__app_api_schemas_jobs_Recovery["RecoveryReportResponse"]:::classNode
+    class_app_api_schemas_jobs_py__app_api_schemas_jobs_Recovery["RecoveryGraphResponse"]:::classNode
+    class_app_api_tile_cache_py__app_api_tile_cache_BoundsSchema["BoundsSchema"]:::classNode
+    class_app_api_tile_cache_py__app_api_tile_cache_TileCacheJob["TileCacheJobRequest"]:::classNode
+    class_app_api_tile_cache_py__app_api_tile_cache_TileCachePro["TileCacheProgressResponse"]:::classNode
+    class_app_api_tile_cache_py__app_api_tile_cache_MBTilesListR["MBTilesListResponse"]:::classNode
+    class_app_api_uploads_py__app_api_uploads_UploadImageRespons["UploadImageResponse"]:::classNode
+    class_app_application_cancellation_py__app_application_cance["OperationCancelledError"]:::classNode
+    class_app_application_cancellation_py__app_application_cance["CancellationToken"]:::classNode
+    class_app_application_jobs_py__app_application_jobs_JobEnque["JobEnqueuer"]:::classNode
+    class_app_application_jobs_py__app_application_jobs_JobServi["JobService"]:::classNode
+    class_app_application_location_search_py__app_application_lo["RealIndexRequest"]:::classNode
+    class_app_application_location_search_py__app_application_lo["MBTilesIndexRequest"]:::classNode
+    class_app_application_location_search_py__app_application_lo["BatchImageCandidates"]:::classNode
+    class_app_application_location_search_py__app_application_lo["ConsensusCluster"]:::classNode
+    class_app_application_location_search_py__app_application_lo["BatchLocationSearchResult"]:::classNode
+    class_app_application_location_search_py__app_application_lo["LocationSearchRegistry"]:::classNode
+    class_app_application_reference_context_py__app_application_["ReferenceFeatureCache"]:::classNode
+    class_app_application_reference_context_py__app_application_["ReferenceContextBundle"]:::classNode
+    class_app_application_reference_context_py__app_application_["ImageGeoreferenceWithContextResult"]:::classNode
+    class_app_application_reference_context_py__app_application_["BatchGeoreferenceReport"]:::classNode
+    class_app_application_reference_context_py__app_application_["ReferenceContextBuilder"]:::classNode
+    class_app_core_ai_matching_config_py__app_core_ai_matching_c["AIMatchingConfig"]:::classNode
+    class_app_core_ai_matching_contracts_py__app_core_ai_matchin["AIMatchingInput"]:::classNode
+    class_app_core_ai_matching_contracts_py__app_core_ai_matchin["AIMatchingOutput"]:::classNode
+    class_app_core_ai_matching_contracts_py__app_core_ai_matchin["AIMatcher"]:::classNode
+    class_app_core_ai_matching_efficientloftr_adapter_py__app_co["EfficientLoFTRAIMatcher"]:::classNode
+    class_app_core_ai_matching_fake_py__app_core_ai_matching_fak["FakeAIMatcher"]:::classNode
+    class_app_core_ai_matching_install_check_py__app_core_ai_mat["AIMatcherInstallStatus"]:::classNode
+    class_app_core_ai_matching_install_check_py__app_core_ai_mat["AIMatchingInstallReport"]:::classNode
+    class_app_core_ai_matching_lightglue_adapter_py__app_core_ai["LightGlueAIMatcher"]:::classNode
+    class_app_core_ai_matching_matchanything_adapter_py__app_cor["MatchAnythingAIMatcher"]:::classNode
+    class_app_core_ai_matching_registry_py__app_core_ai_matching["AIMatcherRegistry"]:::classNode
+    class_app_core_artifacts_geojson_py__app_core_artifacts_geoj["_Feature"]:::classNode
+    class_app_core_artifacts_geojson_py__app_core_artifacts_geoj["_FeatureCollection"]:::classNode
+    class_app_core_artifacts_manifest_py__app_core_artifacts_man["ManifestArtifact"]:::classNode
+    class_app_core_auto_aoi_service_py__app_core_auto_aoi_servic["CandidateLike"]:::classNode
+    class_app_core_auto_aoi_service_py__app_core_auto_aoi_servic["ImageCandidatesLike"]:::classNode
+    class_app_core_auto_aoi_service_py__app_core_auto_aoi_servic["ConsensusClusterLike"]:::classNode
+    class_app_core_auto_aoi_service_py__app_core_auto_aoi_servic["BatchLocationSearchLike"]:::classNode
+
+    %% Arestas
+```

@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Georref — UI operacional</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.6.1/ol.css">
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <strong>Georref</strong>
+      <span>Operação local</span>
+    </div>
+    <nav class="topnav" aria-label="Links operacionais">
+      <a href="/docs-portal" target="_blank" rel="noreferrer">📚 Documentação</a>
+      <a href="/docs" target="_blank" rel="noreferrer">OpenAPI</a>
+      <a href="/api/v1/ops/dashboard" target="_blank" rel="noreferrer">Dashboard</a>
+      <button id="open-tutorial" type="button" class="topnav-button">Tutorial</button>
+    </nav>
+  </header>
+
+  <div id="runtime-banner" class="runtime-banner production" role="status">
+    Carregando modo operacional...
+  </div>
+
+  <main class="workspace app-shell">
+    <aside class="control-panel left-rail" aria-labelledby="flow-title">
+      <h1 id="flow-title">Novo georreferenciamento</h1>
+      <p class="muted">Fluxo guiado para enviar imagens, definir AOI, escolher referência real e criar um job auditável.</p>
+      <ol class="workflow-steps">
+        <li>Envie imagens.</li>
+        <li>Desenhe AOI real no mapa.</li>
+        <li>Escolha a referência final.</li>
+        <li>Crie o job e acompanhe os artefatos.</li>
+      </ol>
+
+      <form id="job-form">
+        <fieldset>
+          <legend>1. Upload de imagens</legend>
+          <input id="image-input" name="images" type="file" accept="image/png,image/jpeg,image/tiff,.tif,.tiff" multiple required>
+          <button id="upload-images" type="button" class="secondary">Enviar imagens sem criar job</button>
+          <ul id="upload-list" class="compact-list" aria-live="polite"></ul>
+          <p id="batch-summary" class="muted">Nenhuma imagem selecionada.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Referência</legend>
+          <label class="stacked">Fonte cadastrada
+            <select id="reference-source"></select>
+          </label>
+          <label id="custom-url-wrap" class="stacked hidden">URL template customizada
+            <input id="custom-reference-url" placeholder="https://servidor/{z}/{x}/{y}.png ou WMS base URL">
+          </label>
+          <label id="final-mbtiles-wrap" class="stacked hidden tooltip-wrap" title="Usado somente quando a fonte cadastrada for MBTiles local existente. Este campo define a referência do georreferenciamento final; o MBTiles da busca nacional não é usado automaticamente.">MBTiles para georreferenciamento final <span class="tooltip-dot" aria-hidden="true">?</span>
+            <select id="final-reference-mbtiles"><option value="">Selecione um MBTiles local...</option></select>
+          </label>
+          <output id="final-mbtiles-metadata" class="metadata-card muted small">Nenhum MBTiles final selecionado.</output>
+          <p class="metadata-card muted small"><strong>CRS operacional:</strong> EPSG:3857. Use referência final compatível com Web Mercator em metros.</p>
+          <label class="terms-box">
+            <input id="reference-terms" type="checkbox">
+            <span>Declaro que sou responsável por cumprir termos de uso, licença, direitos autorais, políticas de cache/download, redistribuição, produtos derivados e limites do provedor selecionado.</span>
+          </label>
+          <p id="source-warning" class="warning small hidden"></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Modo de processamento final</legend>
+          <p class="muted small">Afeta apenas o georreferenciamento final. A busca provável tem parâmetros próprios.</p>
+          <div class="final-scale-card" aria-live="polite">
+            <div>
+              <strong>Escala operacional fixa</strong>
+              <p class="muted small">O mapa do job final é travado em escala aproximada 1:60.000 durante o processamento. O zoom abaixo controla apenas o nível do tile/MBTiles usado como referência; não altera essa escala operacional.</p>
+            </div>
+            <label class="stacked small tooltip-wrap" title="Zoom do tile/MBTiles usado no georreferenciamento final. Valor recomendado: z13 para referência compatível com escala operacional aproximada 1:60.000.">Zoom final da referência
+              <input id="final-reference-zoom" type="number" min="0" max="22" value="13">
+            </label>
+            <output id="final-scale-status" class="badge">Zoom final fixo: z13 · escala aprox. 1:60.000</output>
+          </div>
+          <div class="mode-grid">
+            <label class="tooltip-wrap" title="Rápido: menor custo e menor tempo. Testa menos candidatos e usa configuração mais leve. Melhor para AOI pequena, imagem recente e referência bem completa."><input type="radio" name="mode" value="fast"> Rápido <span class="tooltip-dot" aria-hidden="true">?</span></label>
+            <label class="tooltip-wrap" title="Balanceado: opção padrão recomendada. Balanceia custo e robustez, com candidatos moderados e verificação geométrica forte."><input type="radio" name="mode" value="balanced" checked> Balanceado <span class="tooltip-dot" aria-hidden="true">?</span></label>
+            <label class="tooltip-wrap" title="Estrito: mais conservador e mais lento. Testa mais candidatos e exige validação geométrica mais forte, reduzindo falso positivo."><input type="radio" name="mode" value="strict"> Estrito <span class="tooltip-dot" aria-hidden="true">?</span></label>
+            <label class="tooltip-wrap" title="Diagnóstico: roda tentativas controladas para entender falhas, salva summary.json, rankings CSV, HTML e artefatos visuais/vetoriais."><input type="radio" name="mode" value="diagnostic"> Diagnóstico <span class="tooltip-dot" aria-hidden="true">?</span></label>
+            <label class="tooltip-wrap" title="Bootstrap intralote: após o fluxo normal, usa imagens do lote já georreferenciadas como referências temporárias para tentar recuperar as falhadas."><input type="radio" name="mode" value="bootstrap_intralote"> Bootstrap intralote <span class="tooltip-dot" aria-hidden="true">?</span></label>
+          </div>
+          <details class="advanced-config">
+            <summary>Configuração avançada do georreferenciamento</summary>
+            <p class="muted small">JSON opcional mesclado em <code>config</code>. Use apenas para ajustes avançados de diagnóstico, bootstrap intralote, limites de tentativas e parâmetros de IA.</p>
+            <div id="ai-options-panel" class="ai-options-panel">
+              <section class="ai-card ai-card-settings">
+                <h4>Execução IA</h4>
+                <label class="stacked small">Preset IA
+                  <select id="ai-preset">
+                    <option value="off" selected>Sem IA</option>
+                    <option value="diagnostic_cpu">Diagnóstico leve CPU</option>
+                    <option value="lightglue_only">LightGlue apenas</option>
+                    <option value="cascade_restricted">Cascade restrito</option>
+                    <option value="matchanything_experimental">MatchAnything experimental</option>
+                  </select>
+                </label>
+                <p class="muted small">Os presets só preenchem parâmetros seguros; o aceite final continua exigindo StrongGeometricVerifier.</p>
+                <div class="ai-status-actions">
+                  <button id="check-ai-status" type="button" class="secondary small">Verificar IA</button>
+                  <output id="ai-status-summary" class="muted small">Disponibilidade IA ainda não verificada.</output>
+                </div>
+                <div id="ai-status-panel" class="ai-status-panel hidden" aria-live="polite"></div>
+                <label class="stacked small">IA para matching
+                  <select id="ai-enabled">
+                    <option value="false" selected>desligado</option>
+                    <option value="true">ligado</option>
+                  </select>
+                </label>
+                <label class="stacked small">Política IA
+                  <select id="ai-policy">
+                    <option value="off" selected>off</option>
+                    <option value="diagnostic_only">diagnostic_only</option>
+                    <option value="failed_candidates_only">failed_candidates_only</option>
+                    <option value="cascade">cascade</option>
+                  </select>
+                </label>
+                <label class="stacked small">Device IA
+                  <select id="ai-device">
+                    <option value="auto" selected>auto</option>
+                    <option value="cuda">cuda</option>
+                    <option value="cpu">cpu</option>
+                  </select>
+                </label>
+              </section>
+
+              <section class="ai-card ai-card-matchers">
+                <h4>Matchers IA</h4>
+                <div class="ai-check-list">
+                  <label class="ai-check-row tooltip-wrap" title="Recomendado para primeiro diagnóstico real. Usa extractor SuperPoint/DISK/ALIKED e o aceite continua exigindo StrongGeometricVerifier.">
+                    <input id="ai-matcher-lightglue" type="checkbox" checked>
+                    <span>
+                      <strong>LightGlue</strong>
+                      <small>IA keypoint; bom primeiro teste real.</small>
+                    </span>
+                  </label>
+
+                  <label class="ai-check-row tooltip-wrap" title="Semi-denso e mais caro. Exige efficientloftr_weights_path e deve rodar em poucos pares.">
+                    <input id="ai-matcher-efficientloftr" type="checkbox">
+                    <span>
+                      <strong>EfficientLoFTR</strong>
+                      <small>Semi-denso; usar quando RootSIFT/LightGlue forem insuficientes.</small>
+                    </span>
+                  </label>
+
+                  <label class="ai-check-row tooltip-wrap" title="Experimental. Exige matchanything_weights_path; diagnóstico e revisão manual por padrão.">
+                    <input id="ai-matcher-matchanything" type="checkbox">
+                    <span>
+                      <strong>MatchAnything</strong>
+                      <small>Experimental; não aceita automaticamente por padrão.</small>
+                    </span>
+                  </label>
+
+                </div>
+              </section>
+
+              <section class="ai-card ai-card-lightglue">
+                <h4>Modelos e pesos IA</h4>
+                <label class="stacked small">Extractor LightGlue
+                  <select id="lightglue-extractor">
+                    <option value="superpoint" selected>SuperPoint — recomendado</option>
+                    <option value="disk">DISK — alternativa</option>
+                    <option value="aliked">ALIKED — alternativa leve</option>
+                  </select>
+                </label>
+                <label class="inline-check small tooltip-wrap" title="Autoriza o adapter LightGlue a usar o cache local do pacote e baixar pesos oficiais se eles ainda não existirem. Desmarque para execução estritamente offline/reprodutível.">
+                  <input id="lightglue-allow-download" type="checkbox" checked>
+                  Autorizar cache/download explícito LightGlue para teste
+                </label>
+                <div class="ai-path-grid">
+                  <label class="stacked small">Pesos EfficientLoFTR
+                    <input id="efficientloftr-weights-path" value="models/efficientloftr/eloftr_outdoor.ckpt">
+                  </label>
+                  <label class="stacked small">Pesos MatchAnything
+                    <input id="matchanything-weights-path" value="models/matchanything_eloftr/model.safetensors">
+                  </label>
+                </div>
+                <p class="muted small">
+                  SuperPoint, DISK e ALIKED são extratores de pontos usados pelo LightGlue.
+                  EfficientLoFTR e MatchAnything exigem os caminhos de pesos acima.
+                </p>
+              </section>
+            </div>
+            <p class="muted small">
+              IA é opcional e roda apenas quando habilitada. Use <code>diagnostic_only</code> no primeiro teste.
+              O modo <code>failed_candidates_only</code> pede confirmação visual antes de ser usado.
+              <code>LightGlue</code> é o matcher IA recomendado para começar.
+              <code>EfficientLoFTR</code> exige <code>efficientloftr_weights_path</code>.
+              <code>MatchAnything</code> exige <code>matchanything_weights_path</code>, é experimental e não aceita automaticamente por padrão.
+            </p>
+            <textarea id="advanced-config-json" rows="8" placeholder='{"max_candidates": 12, "retry_max_candidates": 24}'></textarea>
+          </details>
+        </fieldset>
+
+        <section class="aoi-summary" aria-live="polite">
+          <h2>AOI</h2>
+          <output id="aoi-output" class="muted">Nenhuma AOI desenhada. Use o mapa à direita.</output>
+          <button id="clear-aoi" type="button" class="secondary">Limpar AOI</button>
+        </section>
+
+        <button id="submit-job" class="primary" type="submit">Criar job</button>
+        <button id="cancel-job" class="secondary danger hidden" type="button">Cancelar job</button>
+        <output id="aoi-area-output" class="muted small" aria-live="polite">Área da AOI: não calculada.</output>
+      </form>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+    </aside>
+
+    <section class="map-panel map-stage" aria-labelledby="map-title">
+      <div class="map-toolbar">
+        <div>
+          <h2 id="map-title">Mapa e AOI</h2>
+          <p class="muted">Mapa para desenhar AOI: zoom/pan livre. Clique em “Desenhar AOI” e arraste a bbox com o mouse.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="draw-aoi" type="button">Desenhar AOI</button>
+          <button id="fit-brazil" type="button">Enquadrar Brasil</button>
+          <label class="inline-check small" title="Camada visual. Não altera AOI, referência, busca, matching nem recuperação."><input id="toggle-mi-grid" type="checkbox"> Grade MI 100k</label>
+        </div>
+      </div>
+      <div id="map" class="real-map" aria-label="Mapa para desenhar AOI"></div>
+      <div id="location-layer-controls" class="map-layer-controls hidden">
+        <div>
+          <strong>Camadas da busca no mapa</strong>
+          <p class="muted small">Ative/desative candidatos, pontos, consenso e outliers sem esconder a AOI.</p>
+        </div>
+        <div class="layer-toggle-grid">
+          <label><input id="toggle-candidate-polygons" type="checkbox" checked> Candidatos por imagem</label>
+          <label><input id="toggle-candidate-points" type="checkbox" checked> Pontos candidatos</label>
+          <label><input id="toggle-consensus-clusters" type="checkbox" checked> Clusters de consenso</label>
+          <label><input id="toggle-outliers" type="checkbox" checked> Outliers</label>
+          <label><input id="toggle-auto-aois" type="checkbox" checked> AOIs automatizadas</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="right-panel">
+      <section aria-labelledby="jobs-title">
+        <div class="panel-title-row"><h2 id="jobs-title">Lote e jobs</h2><div class="panel-actions"><button id="clear-jobs" type="button" class="secondary small">Limpar lotes e jobs</button><button id="clear-runtime-data" type="button" class="secondary small danger" title="Remove uploads, artefatos e índices visuais temporários do servidor. MBTiles, jobs e GPKGs prévios são preservados.">Limpar artefatos</button></div></div>
+        <div id="image-status-list" class="image-table muted">Nenhuma imagem enviada.</div>
+        <div id="jobs" class="jobs" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="result-title">
+        <h2 id="result-title">Resultado</h2>
+        <div id="result-empty" class="muted">Crie um job para visualizar status, overlay, matches e downloads.</div>
+        <div id="result" class="result hidden">
+          <div class="result-header">
+            <div>
+              <strong id="result-job-id"></strong>
+              <span id="result-status" class="badge"></span>
+            </div>
+            <button id="refresh-job" type="button">Atualizar</button>
+          </div>
+          <p id="review-warning" class="warning hidden">Resultado marcado como precisa revisão. Confira a distribuição dos pontos antes de aceitar.</p>
+          <div id="job-progress-card" class="progress-card hidden" aria-live="polite">
+            <div class="progress-header">
+              <strong id="job-progress-title">Processamento aguardando</strong>
+              <span id="job-progress-percent">0%</span>
+            </div>
+            <progress id="job-progress" value="0" max="100" title="Progresso do job de georreferenciamento por imagem."></progress>
+            <p id="job-progress-detail" class="muted small">O progresso por imagem aparecerá durante o processamento.</p>
+          </div>
+          <div class="artifact-header">
+            <h3>Artefatos</h3>
+            <a id="download-all-artifacts" class="secondary small hidden" href="#">Baixar pacote ZIP</a>
+          </div>
+          <ul id="artifact-list" class="compact-list artifact-scroll"></ul>
+          <button id="recover-failures" type="button" class="secondary hidden">Tentar recuperar falhas usando sucessos do lote</button>
+          <p id="recover-unavailable" class="muted small hidden">Recuperação por propagação exige lote com imagens bem-sucedidas para servirem como sementes.</p>
+        </div>
+      </section>
+    </section>
+
+    <section id="search-workflow" class="bottom-panel search-workflow-panel workflow-card" aria-labelledby="search-title">
+      <header class="workflow-header">
+        <div>
+          <p class="eyebrow">Busca provável</p>
+          <h2 id="search-title">Busca provável por localização</h2>
+          <p class="muted">Prepare uma referência local, crie um índice visual e gere candidatos, consensos e AOIs por imagem. Este fluxo não gera COG.</p>
+        </div>
+        <output id="search-status" class="workflow-status muted">Nenhum MBTiles ou índice visual preparado nesta sessão.</output>
+      </header>
+
+      <div class="workflow-stepper" aria-label="Etapas da busca provável">
+        <section class="step-card" data-step="1">
+          <div class="step-heading">
+            <span class="step-number">1</span>
+            <div>
+              <h3>Preparar MBTiles</h3>
+              <p>Baixe, retome ou selecione uma referência local para a AOI desenhada.</p>
+            </div>
+          </div>
+          <div class="form-grid compact-form-grid">
+            <label class="field tooltip-wrap" title="Nome do arquivo MBTiles dentro do diretório configurado no servidor por GEORREF_MBTILES_DIR. Se já existir, o sistema retoma tiles pendentes/falhos em vez de recomeçar do zero.">Nome do MBTiles
+              <input id="mbtiles-name" value="referencia_local.mbtiles">
+            </label>
+            <label class="field tooltip-wrap" title="MBTiles já existente em GEORREF_MBTILES_DIR. Use esta lista quando você já tiver gerado ou copiado um .mbtiles para a pasta local do servidor.">MBTiles existente
+              <select id="existing-mbtiles"><option value="">Nenhum listado</option></select>
+            </label>
+            <label class="field tooltip-wrap" title="Menor zoom da pirâmide a baixar. Zoom baixo cobre mais área com menos detalhe e menos tiles.">Zoom mín.
+              <input id="tile-cache-min-zoom" type="number" min="0" max="22" value="13">
+            </label>
+            <label class="field tooltip-wrap" title="Maior zoom da pirâmide a baixar/indexar. Se zoom mín. e máx. forem iguais, baixa apenas esse nível.">Zoom máx.
+              <input id="tile-cache-max-zoom" type="number" min="0" max="22" value="13">
+            </label>
+            <label class="field tooltip-wrap" title="Limite de segurança. Se AOI + zooms ultrapassarem este número de tiles, o backend recusa para evitar downloads enormes.">Máx. tiles
+              <input id="location-index-max-tiles" type="number" min="1" max="1000000" value="10000">
+            </label>
+            <label class="field tooltip-wrap" title="Limite aproximado de tamanho do arquivo MBTiles.">Máx. MB
+              <input id="tile-cache-max-mb" type="number" min="1" max="50000" value="4096">
+            </label>
+          </div>
+          <div class="button-row">
+            <button id="cache-mbtiles" type="button" title="Baixa ou retoma tiles da AOI para um MBTiles local persistente.">Baixar/retomar MBTiles</button>
+            <button id="cancel-mbtiles" type="button" class="secondary danger" disabled title="Interrompe apenas o download atual e libera a UI. O .mbtiles parcial permanece preservado para retomada.">Cancelar download</button>
+            <button id="refresh-mbtiles" type="button" class="secondary" title="Atualiza a lista de arquivos .mbtiles disponíveis no diretório local configurado.">Atualizar lista</button>
+          </div>
+          <div class="progress-card" aria-live="polite">
+            <div class="progress-header">
+              <strong id="tile-cache-progress-title">Cache MBTiles inativo</strong>
+              <span id="tile-cache-progress-percent">0%</span>
+            </div>
+            <progress id="tile-cache-progress" value="0" max="100" title="Progresso do cache MBTiles: percentual de tiles baixados em relação ao total solicitado."></progress>
+            <p id="tile-cache-progress-detail" class="muted small">Clique em “Baixar/retomar MBTiles” para iniciar. O progresso será atualizado automaticamente.</p>
+          </div>
+          <p id="mbtiles-metadata" class="metadata-card muted small">MBTiles local: nenhum selecionado.</p>
+        </section>
+
+        <section class="step-card" data-step="2">
+          <div class="step-heading">
+            <span class="step-number">2</span>
+            <div>
+              <h3>Criar índice visual</h3>
+              <p>Calcule descritores dos patches e reutilize índices existentes quando possível.</p>
+            </div>
+          </div>
+          <label class="field tooltip-wrap" title="Índices visuais já criados e persistidos no servidor. O GPKG de footprints é auditoria e não substitui o índice com descritores.">Índice visual existente
+            <select id="existing-reference-index"><option value="">Nenhum índice listado</option></select>
+          </label>
+          <div class="button-row">
+            <button id="build-index" type="button" title="Lê o MBTiles local e cria uma estrutura de busca visual. Não baixa tiles externos e não gera COG.">Criar índice visual</button>
+            <button id="refresh-reference-indexes" type="button" class="secondary" title="Atualiza a lista de índices visuais já criados.">Atualizar índices</button>
+          </div>
+          <div id="location-index-artifacts" class="artifact-box hidden">
+            <strong>Artefatos do índice visual</strong>
+            <p class="muted small">Footprints do índice visual exportados em GPKG para auditoria/reutilização.</p>
+            <ul id="location-index-artifact-list" class="compact-list"></ul>
+          </div>
+        </section>
+
+        <section class="step-card" data-step="3">
+          <div class="step-heading">
+            <span class="step-number">3</span>
+            <div>
+              <h3>Testar imagem principal</h3>
+              <p>Valide rapidamente se o índice visual retorna candidatos plausíveis antes de processar o lote.</p>
+            </div>
+          </div>
+          <div class="button-row">
+            <button id="run-location-search" type="button" title="Busca candidatos para a imagem principal. Não gera COG nem limita a busca do lote.">Testar candidatos</button>
+          </div>
+          <div id="location-artifacts-step3" class="artifact-box hidden">
+            <div class="artifact-header">
+              <strong>Candidatos da imagem principal</strong>
+              <a id="download-location-artifacts-zip-step3" class="secondary small hidden" href="#">Baixar pacote</a>
+            </div>
+            <p class="muted small">Candidatos em GeoJSON/GPKG e relatório da busca provável.</p>
+            <ul id="location-artifact-list-step3" class="compact-list artifact-scroll"></ul>
+          </div>
+        </section>
+
+        <section class="step-card" data-step="4">
+          <div class="step-heading">
+            <span class="step-number">4</span>
+            <div>
+              <h3>Buscar lote e consensos</h3>
+              <p>Gere candidatos para todas as imagens, clusters de consenso e outliers auditáveis.</p>
+            </div>
+          </div>
+          <div class="button-row">
+            <button id="run-batch-location-search" type="button" title="Busca candidatos para todas as imagens e gera consensos espaciais por cluster.">Buscar lote e consensos</button>
+          </div>
+          <div id="location-artifacts-step4" class="artifact-box hidden">
+            <div class="artifact-header">
+              <strong>Resultados do lote</strong>
+              <a id="download-location-artifacts-zip-step4" class="secondary small hidden" href="#">Baixar pacote</a>
+            </div>
+            <p class="muted small">Candidatos por imagem, pontos candidatos, clusters de consenso, outliers e GPKG consolidado.</p>
+            <ul id="location-artifact-list-step4" class="compact-list artifact-scroll"></ul>
+          </div>
+        </section>
+
+        <section class="step-card" data-step="5">
+          <div class="step-heading">
+            <span class="step-number">5</span>
+            <div>
+              <h3>Gerar AOIs por imagem/cluster</h3>
+              <p>Revise AOIs sugeridas antes de aplicar ao job final. O verificador geométrico continua obrigatório.</p>
+            </div>
+          </div>
+          <div class="button-row">
+            <button id="open-auto-aoi-panel" type="button" class="secondary" disabled title="Abre o painel de AOIs operacionais por imagem e por cluster de consenso.">Configurar AOIs</button>
+          </div>
+          <div id="auto-aoi-control-panel" class="artifact-box auto-aoi-box hidden">
+            <div class="artifact-header">
+              <strong>AOIs automatizadas por imagem e cluster</strong>
+              <span class="badge">prévia</span>
+            </div>
+            <p class="muted small">Gere AOIs sugeridas a partir dos candidatos prováveis e dos consensos por cluster. Cada imagem recebe sua própria AOI ou fallback auditável.</p>
+            <div class="auto-aoi-grid">
+              <label class="field">Modo
+                <select id="auto-aoi-mode">
+                  <option value="conservative">Conservador</option>
+                  <option value="balanced" selected>Balanceado</option>
+                  <option value="aggressive">Agressivo</option>
+                </select>
+              </label>
+              <label class="field">Buffer (%)
+                <input id="auto-aoi-buffer-percent" type="number" min="0" max="100" step="1" value="15">
+              </label>
+              <label class="field">Buffer mínimo (m)
+                <input id="auto-aoi-min-buffer-m" type="number" min="0" step="50" value="300">
+              </label>
+            </div>
+            <div class="auto-aoi-checks">
+              <label><input id="auto-aoi-clamp-original" type="checkbox" checked> Limitar AOIs à AOI original</label>
+              <label><input id="auto-aoi-prefer-consensus" type="checkbox" checked> Usar consenso como reforço</label>
+              <label><input id="auto-aoi-fallback-original" type="checkbox" checked> Permitir fallback para AOI original</label>
+            </div>
+            <div class="panel-actions">
+              <button id="run-auto-aoi-preview" type="button" class="secondary" disabled>Gerar prévia</button>
+              <button id="apply-auto-aoi-preview" type="button" class="primary inline-primary" disabled>Aplicar AOIs ao job</button>
+              <button id="clear-auto-aoi-preview" type="button" class="secondary">Cancelar</button>
+              <a id="download-auto-aoi-gpkg" class="secondary small hidden" href="#">Baixar GPKG de prévia</a>
+            </div>
+            <p id="auto-aoi-apply-status" class="muted small">Nenhuma AOI automatizada aplicada ao próximo job.</p>
+            <div id="auto-aoi-preview-panel" class="auto-aoi-preview hidden">
+              <p id="auto-aoi-summary" class="muted small">Nenhuma prévia gerada.</p>
+              <p id="auto-aoi-warning" class="warning small hidden"></p>
+              <div class="auto-aoi-table-wrap">
+                <table class="auto-aoi-table">
+                  <thead>
+                    <tr><th>Imagem</th><th>Estratégia</th><th>Confiança</th><th>Score</th><th>Gap</th><th>Cluster</th><th>Status</th></tr>
+                  </thead>
+                  <tbody id="auto-aoi-decision-table-body"></tbody>
+                </table>
+              </div>
+              <div id="auto-aoi-artifacts" class="artifact-box hidden">
+                <strong>Artefatos da prévia de AOIs automatizadas</strong>
+                <ul id="auto-aoi-artifact-list" class="compact-list artifact-scroll"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <details class="reuse-card">
+        <summary>Reutilizar resultados anteriores</summary>
+        <div class="form-grid compact-form-grid">
+          <label class="field tooltip-wrap" title="Importa GPKG anterior gerado pela busca provável ou consenso do lote.">GPKG prévio de busca/consenso
+            <input id="prior-gpkg-input" type="file" accept=".gpkg">
+          </label>
+          <label class="field tooltip-wrap" title="Escolha um GPKG prévio importado.">GPKG selecionado
+            <select id="prior-gpkg-select"><option value="">Nenhum GPKG prévio</option></select>
+          </label>
+          <label class="field tooltip-wrap" title="Ignorar: não usa GPKG prévio. Reutilizar: copia/anexa o GPKG anterior como artefato. Atualizar consenso: roda nova busca e preserva o GPKG prévio para comparação.">Uso do GPKG
+            <select id="prior-gpkg-mode"><option value="ignore">Ignorar</option><option value="reuse">Reutilizar</option><option value="update">Atualizar consenso</option></select>
+          </label>
+        </div>
+        <div class="button-row">
+          <button id="upload-prior-gpkg" type="button" title="Envia o GPKG prévio para a pasta local do servidor.">Importar GPKG</button>
+        </div>
+      </details>
+
+      <div id="location-artifacts" class="artifact-box hidden" aria-hidden="true">
+        <a id="download-location-artifacts-zip" class="secondary small hidden" href="#">Baixar pacote da busca</a>
+        <ul id="location-artifact-list" class="compact-list artifact-scroll"></ul>
+      </div>
+      <ol id="candidate-list" class="compact-list candidate-list"></ol>
+    </section>
+  </main>
+
+  <section id="tutorial-panel" class="tutorial-overlay hidden" aria-label="Tutorial operacional" aria-modal="true" role="dialog">
+    <div class="tutorial-shell">
+      <header class="tutorial-header">
+        <div>
+          <p class="eyebrow">Tutorial operacional</p>
+          <h2>Tutorial operacional</h2>
+          <p class="muted">Fluxos recomendados para usar o Georref com referência real, busca provável, AOI automática e IA controlada.</p>
+        </div>
+        <button id="close-tutorial" type="button" class="secondary">Fechar tutorial</button>
+      </header>
+
+      <div class="tutorial-layout">
+        <nav class="tutorial-nav" aria-label="Seções do tutorial">
+          <a href="#tutorial-conceitos">1. Conceitos essenciais</a>
+          <a href="#tutorial-sem-ia">2. Fluxo A — sem IA</a>
+          <a href="#tutorial-busca-consenso">3. Fluxo B — busca provável</a>
+          <a href="#tutorial-diagnostico">4. Fluxo C — diagnóstico</a>
+          <a href="#tutorial-ia-diagnostica">5. Fluxo D — IA diagnóstica</a>
+          <a href="#tutorial-ia-produtiva">6. Fluxo E — IA controlada</a>
+          <a href="#tutorial-artefatos">7. Artefatos</a>
+          <a href="#tutorial-configs">8. Configurações prontas</a>
+          <a href="#tutorial-problemas">9. Problemas comuns</a>
+        </nav>
+
+        <article class="tutorial-content">
+          <section id="tutorial-conceitos" class="tutorial-section">
+            <h3>1. Conceitos essenciais</h3>
+            <p><strong>Referência real</strong> é MBTiles local, XYZ, WMS/WMTS ou raster local autorizado. Recursos de demonstração não são fluxo operacional normal.</p>
+            <p><strong>Busca provável</strong> localiza regiões candidatas em um índice visual. Ela não gera COG e não substitui validação geométrica.</p>
+            <p><strong>Índice visual</strong> é o diretório persistido com <code>reference_index.json</code>, descritores <code>.npy</code> e <code>visual_index_footprints.gpkg</code>. O GPKG sozinho é auditoria espacial, não contém todos os descritores.</p>
+            <p><strong>StrongGeometricVerifier</strong> continua sendo o critério forte para aceitar o georreferenciamento final. IA e busca visual produzem hipóteses.</p>
+          </section>
+
+          <section id="tutorial-sem-ia" class="tutorial-section">
+            <h3>2. Fluxo A — georreferenciamento direto sem IA</h3>
+            <ol>
+              <li>Envie uma ou mais imagens.</li>
+              <li>Desenhe uma AOI plausível no mapa.</li>
+              <li>Selecione uma referência real, preferencialmente MBTiles local final.</li>
+              <li>Mantenha o preset <strong>Sem IA</strong>.</li>
+              <li>Use modo <strong>Balanceado</strong> ou <strong>Estrito</strong> e clique em <strong>Criar job</strong>.</li>
+            </ol>
+            <p>O COG só deve ser considerado operacional quando o verificador forte aprovar a homografia e a distribuição dos pontos.</p>
+          </section>
+
+          <section id="tutorial-busca-consenso" class="tutorial-section">
+            <h3>3. Fluxo B — busca provável + consenso + AOI automática</h3>
+            <ol>
+              <li>Envie as imagens sem criar job.</li>
+              <li>Desenhe uma AOI inicial ampla o suficiente para conter a região provável.</li>
+              <li>Gere ou selecione um MBTiles local da busca nacional.</li>
+              <li>Crie o índice visual.</li>
+              <li>Use o teste da imagem principal para verificar se o índice visual está retornando candidatos plausíveis.</li>
+              <li>Com duas ou mais imagens, rode a busca do lote para gerar candidatos por imagem e consensos por cluster.</li>
+              <li>Gere a prévia de AOIs automatizadas, revise no mapa e aplique ao job final.</li>
+            </ol>
+            <p>Clusters com várias imagens de suporte são mais úteis que candidatos isolados. Outliers são úteis para auditoria, mas geralmente não são primeira escolha para AOI final.</p>
+          </section>
+
+          <section id="tutorial-diagnostico" class="tutorial-section">
+            <h3>4. Fluxo C — diagnóstico de falhas</h3>
+            <p>Use o modo <strong>Diagnóstico</strong> quando o job não gerar COG ou ficar com poucos inliers. Revise <code>job_report.json</code>, <code>image_###_result.json</code>, rankings CSV/HTML e artefatos visuais.</p>
+            <p>Campos úteis: candidato, preprocessamento, raio do mosaico, contagem de features, inliers, RMSE, motivo de rejeição e <code>best_failed_attempts</code>.</p>
+          </section>
+
+          <section id="tutorial-ia-diagnostica" class="tutorial-section">
+            <h3>5. Fluxo D — IA em <code>diagnostic_only</code></h3>
+            <ol>
+              <li>Escolha o preset <strong>Diagnóstico leve CPU</strong> ou <strong>LightGlue apenas</strong>.</li>
+              <li>Clique em <strong>Verificar IA</strong> antes de criar o job.</li>
+              <li>Corrija dependências ou caminhos de pesos se a UI indicar indisponibilidade.</li>
+              <li>Rode o job e use os artefatos IA como diagnóstico; o status final continua dependente do verificador forte.</li>
+            </ol>
+            <p>Esse é o modo recomendado para primeiro teste com IA porque reduz risco de falso positivo e evita aceitar hipótese apenas visual.</p>
+          </section>
+
+          <section id="tutorial-ia-produtiva" class="tutorial-section">
+            <h3>6. Fluxo E — IA produtiva controlada</h3>
+            <p>Use <code>failed_candidates_only</code> ou <code>cascade</code> apenas quando o fluxo clássico já falhou ou quando a cena mudou muito. A UI pede confirmação para <code>failed_candidates_only</code>.</p>
+            <p><strong>MatchAnything</strong> é experimental, fica desligado por padrão e deve ser usado para revisão manual/diagnóstico. O aceite automático permanece bloqueado por padrão.</p>
+          </section>
+
+          <section id="tutorial-artefatos" class="tutorial-section">
+            <h3>7. Como interpretar artefatos</h3>
+            <ul>
+              <li><code>visual_index_footprints.gpkg</code>: cobertura e auditoria dos patches indexados.</li>
+              <li><code>location_candidates_*.gpkg</code>: candidatos individuais por imagem.</li>
+              <li><code>location_search_results.gpkg</code>: candidatos por imagem, pontos, múltiplos clusters de consenso e outliers.</li>
+              <li><code>auto_image_aois.gpkg</code>: AOIs automatizadas propostas por imagem.</li>
+              <li><code>auto_aoi_report.json</code>: decisão, confiança, fallback, score e justificativa de cada AOI automática.</li>
+              <li><code>job_report.json</code>: resumo final do georreferenciamento, incluindo sucessos, falhas e melhores tentativas.</li>
+            </ul>
+          </section>
+
+          <section id="tutorial-configs" class="tutorial-section">
+            <h3>8. Configurações prontas para copiar</h3>
+            <p><strong>Diagnóstico leve CPU</strong></p>
+            <pre>{
+  "ai_enabled": true,
+  "ai_policy": "diagnostic_only",
+  "ai_matchers": ["lightglue"],
+  "ai_device": "cpu",
+  "ai_max_pairs_per_image": 1,
+  "ai_max_seconds_per_pair": 60,
+  "ai_max_image_side": 768,
+  "ai_max_matches": 1000,
+  "lightglue_allow_download": false
+}</pre>
+            <p><strong>Cascade restrito</strong></p>
+            <pre>{
+  "ai_enabled": true,
+  "ai_policy": "cascade",
+  "ai_matchers": ["lightglue", "efficientloftr"],
+  "ai_max_pairs_per_image": 2,
+  "ai_max_seconds_per_pair": 90,
+  "ai_max_image_side": 1024,
+  "ai_max_matches": 2000,
+  "lightglue_allow_download": false
+}</pre>
+          </section>
+
+          <section id="tutorial-problemas" class="tutorial-section">
+            <h3>9. Problemas comuns e correções</h3>
+            <table class="tutorial-table">
+              <thead><tr><th>Sintoma</th><th>Correção</th></tr></thead>
+              <tbody>
+                <tr><td>Nenhuma referência selecionada</td><td>Selecione MBTiles local, XYZ/WMS real ou raster local antes de criar job.</td></tr>
+                <tr><td>LightGlue indisponível</td><td>Pré-cache os pesos ou habilite explicitamente download em ambiente controlado.</td></tr>
+                <tr><td>EfficientLoFTR indisponível</td><td>Configure <code>efficientloftr_weights_path</code> e o <code>PYTHONPATH</code> do pacote.</td></tr>
+                <tr><td>MatchAnything indisponível</td><td>Confirme <code>models/matchanything_eloftr/model.safetensors</code>, Transformers e SafeTensors.</td></tr>
+                <tr><td>Busca provável dispersa</td><td>Reduza AOI, aumente qualidade do MBTiles ou use consenso do lote.</td></tr>
+                <tr><td>COG não gerado</td><td>Abra o relatório de diagnóstico e confira inliers, RMSE e motivos de rejeição.</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/ol@10.6.1/dist/ol.js"></script>
+  <script src="/ui/app.js" type="module"></script>
+</body>
+</html>

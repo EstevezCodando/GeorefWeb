@@ -1,0 +1,22 @@
+{
+  "ai_readiness": 68,
+  "tech_debt": 48,
+  "factors": {
+    "typed": 1.0,
+    "documented": 0.103,
+    "sized": 0.971,
+    "coupling": 0.974,
+    "tested": 0.397
+  },
+  "debt_breakdown": {
+    "weighted_debt": 1509.5,
+    "code_nodes": 1580,
+    "debt_per_node": 0.955,
+    "issues_total": 294,
+    "issues_by_severity": {
+      "warning": 128,
+      "critical": 65,
+      "info": 101
+    }
+  }
+}

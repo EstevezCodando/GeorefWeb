@@ -1,0 +1,12 @@
+{
+  "ai_enabled": true,
+  "ai_policy": "diagnostic_only",
+  "ai_matchers": ["efficientloftr"],
+  "efficientloftr_weights_path": "models/efficientloftr/eloftr_outdoor.ckpt",
+  "efficientloftr_max_image_side": 768,
+  "efficientloftr_max_matches": 1000,
+  "efficientloftr_confidence_threshold": 0.2,
+  "efficientloftr_spatial_nms_px": 12,
+  "ai_device": "auto",
+  "ai_fallback_device": "cpu"
+}

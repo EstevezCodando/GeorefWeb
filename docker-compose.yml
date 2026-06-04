@@ -1,0 +1,71 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/app
+      - georref-data:/data
+    depends_on:
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: celery -A app.workers.celery_app:celery_app worker --loglevel=INFO
+    env_file:
+      - .env
+    volumes:
+      - ./:/app
+      - georref-data:/data
+    depends_on:
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+    # Worker não serve HTTP: healthcheck via Celery ping ao broker, não via curl.
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A app.workers.celery_app:celery_app inspect ping -d celery@$$HOSTNAME || exit 1"]
+      interval: 30s
+      timeout: 10s
+      start_period: 20s
+      retries: 3
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: georref
+      POSTGRES_USER: georref
+      # Sobrescreva POSTGRES_PASSWORD no .env — não use o valor padrão em produção.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-georref_dev_only}
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U georref -d georref"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - georref-postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  georref-data:
+  georref-postgres:
